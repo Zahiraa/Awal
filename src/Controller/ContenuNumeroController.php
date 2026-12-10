@@ -59,7 +59,6 @@ class ContenuNumeroController extends AbstractController
             }),
         ]);
     }
-
     #[Route('/{id}/show', name: 'app_contenu_numero_show', methods: ['GET'])]
     public function show(ContenuNumero $contenuNumero): Response
     {

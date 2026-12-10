@@ -43,6 +43,9 @@ class Author
     #[ORM\Column(nullable: true)]
     private ?bool $isContribitor = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?bool $isContribitor = null;
+
     public function isContribitor(): ?bool
     {
         return $this->isContribitor;
@@ -152,6 +155,18 @@ class Author
     public function setBiography(?string $biography): static
     {
         $this->biography = $biography;
+
+        return $this;
+    }
+
+    public function isContribitor(): ?bool
+    {
+        return $this->isContribitor;
+    }
+
+    public function setIsContribitor(?bool $isContribitor): static
+    {
+        $this->isContribitor = $isContribitor;
 
         return $this;
     }

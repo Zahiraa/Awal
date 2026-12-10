@@ -88,16 +88,16 @@
 
 <script>
 	function handleSmoothScroll(e) {
-const href = this.getAttribute('href');
-const hashIndex = href.indexOf('#');
+		const href = this.getAttribute("href");
+		const hashIndex = href.indexOf("#");
 
-if (hashIndex !== -1) {
-const hash = href.substring(hashIndex);
-const targetElement = document.querySelector(hash);
+		if (hashIndex !== -1) {
+			const hash = href.substring(hashIndex);
+			const targetElement = document.querySelector(hash);
 
-if (targetElement) {
-e.preventDefault();
-targetElement.scrollIntoView({behavior: 'smooth'});
+			if (targetElement) {
+				e.preventDefault();
+				targetElement.scrollIntoView({ behavior: "smooth" });
 
 if (window.setMobileMenu) {
 window.setMobileMenu(false);
@@ -108,14 +108,34 @@ document.getElementById('mobile-menu')?.classList.add('hidden');
 }
 }
 
-function initializeSmoothScroll() {
-const navbarLinks = document.querySelectorAll('header nav a[href*="#"]');
-navbarLinks.forEach(link => {
-link.removeEventListener('click', handleSmoothScroll);
-link.addEventListener('click', handleSmoothScroll);
-});
-}
+	function handleNavbarScroll() {
+		const nav = document.querySelector("header nav");
+		if (!nav) return;
 
-document.addEventListener('DOMContentLoaded', initializeSmoothScroll);
-document.addEventListener('turbo:load', initializeSmoothScroll);
+		if (window.scrollY > 20) {
+			nav.classList.add("bg-white/80", "backdrop-blur-md");
+			nav.classList.remove("bg-white");
+		} else {
+			nav.classList.add("bg-white");
+			nav.classList.remove("bg-white/80", "backdrop-blur-md");
+		}
+	}
+
+	function initializeSmoothScroll() {
+		const navbarLinks = document.querySelectorAll('header nav a[href*="#"]');
+		navbarLinks.forEach((link) => {
+			link.removeEventListener("click", handleSmoothScroll);
+			link.addEventListener("click", handleSmoothScroll);
+		});
+	}
+
+	function initializeNavbar() {
+		initializeSmoothScroll();
+		handleNavbarScroll();
+		window.removeEventListener("scroll", handleNavbarScroll);
+		window.addEventListener("scroll", handleNavbarScroll);
+	}
+
+	document.addEventListener("DOMContentLoaded", initializeNavbar);
+	document.addEventListener("turbo:load", initializeNavbar);
 </script>
