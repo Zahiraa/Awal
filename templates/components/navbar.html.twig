@@ -46,9 +46,12 @@
 				</div>
 
 				<!-- Bouton menu mobile -->
-				<button id="mobile-menu-button" class="md:hidden w-11 h-11 flex items-center justify-center rounded-full border border-rose-500/20 text-[#2b1117] hover:text-rose-600 transition focus:outline-none" aria-label="القائمة">
-					<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+				<button id="mobile-menu-button" class="md:hidden w-11 h-11 flex items-center justify-center rounded-full border border-rose-500/20 text-[#2b1117] hover:text-rose-600 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40" aria-label="القائمة" aria-controls="mobile-menu" aria-expanded="false">
+					<svg data-icon="open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/>
+					</svg>
+					<svg data-icon="close" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewbox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/>
 					</svg>
 				</button>
 			</div>
@@ -69,7 +72,7 @@
 							<a href="{{ path('app_admin_user_show', {'id': app.user.id}) }}" class="block px-4 py-2 rounded-2xl text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition">
 								الملف الشخصي
 							</a>
-							<a href="{{ path('app_admin_article_index') }}" class="block px-4 py-2 rounded-2xl text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition">
+							<a href="{{ path('app_contenu_index') }}" class="block px-4 py-2 rounded-2xl text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition">
 								لوحة التحكم
 							</a>
 							<a href="{{ path('app_logout') }}" class="block px-4 py-2 rounded-2xl text-red-500 hover:bg-red-50 transition">
@@ -96,9 +99,10 @@ if (targetElement) {
 e.preventDefault();
 targetElement.scrollIntoView({behavior: 'smooth'});
 
-const mobileMenu = document.getElementById('mobile-menu');
-if (mobileMenu && ! mobileMenu.classList.contains('hidden')) {
-mobileMenu.classList.add('hidden');
+if (window.setMobileMenu) {
+window.setMobileMenu(false);
+} else {
+document.getElementById('mobile-menu')?.classList.add('hidden');
 }
 }
 }

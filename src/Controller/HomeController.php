@@ -93,7 +93,7 @@ class HomeController extends DefaultController
  #[Route(path: '/whoAre', name: 'whoAre', methods: ['GET'])]
     public function whoAre(AboutRepository $aboutRepository): Response
     {
-        $about = $aboutRepository->findOneBy([], ['created_at' => 'DESC']);
+        $about = $aboutRepository->findOneBy([], ['id' => 'DESC']);
         if(!$about) {
             $this->addInfoMessage('La page about n\'est pas encore disponible.');
             return $this->redirectToRoute('home');
