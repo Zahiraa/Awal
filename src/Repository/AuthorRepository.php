@@ -54,4 +54,14 @@ class AuthorRepository extends ServiceEntityRepository
 
         return $queryBuilder;
     }
+
+    public function findAllContributors(): array
+    {
+        return $this->createQueryBuilder('a')
+            ->andWhere('a.isContribitor = :true')
+            ->setParameter('true', true)
+            ->orderBy('a.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 }

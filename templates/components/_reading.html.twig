@@ -1,0 +1,219 @@
+{# Gabarit commun des pages de lecture (texte, حوار العدد, ملف العدد).
+   paramètres :
+    - eyebrow : catégorie au-dessus du titre
+    - title, subtitle (optionnel)
+    - image : URL de couverture (optionnel), imagePosition (défaut object-top)
+    - media : {src, extension, allowDownload} (optionnel)
+    - content : HTML du contenu (optionnel)
+    - date : date de publication (optionnel)
+    - issue : titre du numéro (optionnel), issueUrl : lien du numéro (optionnel)
+    - back : {url, label} lien de retour
+    - shareUrl : URL absolue à partager
+    - related : liste de {url, title, subtitle, image} (optionnel), relatedTitle
+#}
+{% set mois = {
+	'01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': 'أبريل', '05': 'مايو', '06': 'يونيو',
+	'07': 'يوليو', '08': 'أغسطس', '09': 'سبتمبر', '10': 'أكتوبر', '11': 'نوفمبر', '12': 'ديسمبر'
+} %}
+{% set content = content|default(null) %}
+{% set texteBrut = content ? content|striptags|trim : '' %}
+{% set minutes = texteBrut ? max(1, ((texteBrut|split(' ')|length) / 200)|round(0, 'ceil')) : 0 %}
+{% set isArabic = not content or content matches '/[\\x{0600}-\\x{06FF}]/u' %}
+{% set related = related|default([]) %}
+
+<!-- Barre de progression de lecture -->
+<div class="fixed top-0 inset-x-0 h-1 z-[60]" aria-hidden="true">
+	<div id="awal-read-progress" class="h-full w-0 bg-gradient-to-l from-rose-400 to-rose-600 transition-[width] duration-150"></div>
+</div>
+
+<article class="max-w-5xl mx-auto">
+	<!-- En-tête -->
+	<header class="relative text-center max-w-4xl mx-auto pt-4 md:pt-8 awal-reveal">
+		<span class="absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-rose-500/10 blur-3xl -z-10" aria-hidden="true"></span>
+
+		<a href="{{ back.url }}" class="inline-flex items-center gap-2 text-sm text-[#6f5a5f] hover:text-rose-600 transition mb-8">
+			<svg class="w-4 h-4 rotate-180" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+			{{ back.label }}
+		</a>
+
+		<div class="flex flex-wrap items-center justify-center gap-3">
+			{% if eyebrow is defined and eyebrow %}
+				<span class="awal-eyebrow">{{ eyebrow }}</span>
+			{% endif %}
+			{% if issue is defined and issue %}
+				{% if issueUrl is defined and issueUrl %}
+					<a href="{{ issueUrl }}" class="rounded-full bg-white ring-1 ring-rose-500/15 text-[#6f5a5f] px-3 py-1 text-sm hover:ring-rose-500/40 hover:text-rose-600 transition">{{ issue }}</a>
+				{% else %}
+					<span class="rounded-full bg-white ring-1 ring-rose-500/15 text-[#6f5a5f] px-3 py-1 text-sm">{{ issue }}</span>
+				{% endif %}
+			{% endif %}
+		</div>
+
+		<h1 class="awal-display text-4xl md:text-6xl lg:text-7xl font-bold text-[#2b1117] mt-8 leading-tight">{{ title }}</h1>
+
+		{% if subtitle is defined and subtitle %}
+			<p class="mt-6 text-lg md:text-2xl text-[#6f5a5f] leading-relaxed max-w-3xl mx-auto">{{ subtitle }}</p>
+		{% endif %}
+
+		{% if (date is defined and date) or minutes > 0 or (media is defined and media) %}
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[#6f5a5f]">
+				{% if date is defined and date %}
+					<span class="inline-flex items-center gap-2">
+						<svg class="w-5 h-5 text-rose-500" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+						{{ date|date('j') }} {{ mois[date|date('m')] }} {{ date|date('Y') }}
+					</span>
+				{% endif %}
+				{% if minutes > 0 %}
+					<span class="inline-flex items-center gap-2">
+						<svg class="w-5 h-5 text-rose-500" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+						{{ minutes }} {{ minutes > 2 and minutes < 11 ? 'دقائق' : 'دقيقة' }} قراءة
+					</span>
+				{% endif %}
+				{% if media is defined and media %}
+					<span class="inline-flex items-center gap-2">
+						<span class="flex items-end gap-0.5 h-4 text-rose-500" aria-hidden="true">
+							<span class="awal-wave w-1 h-full bg-current rounded-full" style="--d: 0"></span>
+							<span class="awal-wave w-1 h-full bg-current rounded-full" style="--d: 1"></span>
+							<span class="awal-wave w-1 h-full bg-current rounded-full" style="--d: 2"></span>
+						</span>
+						يتضمّن تسجيلًا
+					</span>
+				{% endif %}
+			</div>
+		{% endif %}
+
+		<div class="mt-10 flex items-center justify-center gap-3 text-rose-500" aria-hidden="true">
+			<span class="h-px w-12 bg-rose-500/40"></span>
+			<svg class="w-4 h-4 awal-spin" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
+			<span class="h-px w-12 bg-rose-500/40"></span>
+		</div>
+	</header>
+
+	<!-- Image de couverture -->
+	{% if image is defined and image %}
+		<div class="relative mt-12 md:mt-16 awal-reveal">
+			<span class="absolute -inset-4 rounded-[3rem] bg-rose-500/10 blur-2xl" aria-hidden="true"></span>
+			<div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-rose-900/15 bg-rose-100 awal-img-zoom ring-8 ring-white">
+				<img src="{{ image }}" alt="{{ title }}" class="w-full max-h-[80vh] object-cover {{ imagePosition|default('object-top') }}"/>
+			</div>
+		</div>
+	{% endif %}
+
+	{% if media is defined and media %}
+		{% include 'components/_media_player.html.twig' with {
+			'src': media.src,
+			'extension': media.extension,
+			'allowDownload': media.allowDownload|default(false)
+		} %}
+	{% endif %}
+
+	<!-- Contenu + partage -->
+	{% if content %}
+		<div class="mt-14 md:mt-20 grid lg:grid-cols-12 gap-8 items-start">
+			<aside class="lg:col-span-1 lg:sticky lg:top-32 order-2 lg:order-1 flex lg:flex-col items-center justify-center gap-3 awal-reveal" aria-label="مشاركة">
+				<span class="text-xs font-semibold text-[#6f5a5f] lg:mb-1">شارك</span>
+				<a href="https://wa.me/?text={{ (title ~ ' ' ~ shareUrl)|url_encode }}" target="_blank" rel="noopener" class="w-11 h-11 rounded-full bg-white ring-1 ring-rose-500/15 text-[#2b1117] flex items-center justify-center hover:bg-rose-500 hover:text-white hover:-translate-y-0.5 transition" aria-label="واتساب">
+					<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 01-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 01-1.5-5.22c0-5.42 4.41-9.83 9.84-9.83 2.63 0 5.1 1.03 6.96 2.88a9.77 9.77 0 012.88 6.96c0 5.42-4.41 9.83-9.85 9.83zm8.38-18.2A11.76 11.76 0 0012.05 0C5.5 0 .17 5.33.17 11.88c0 2.1.55 4.14 1.59 5.94L.07 24l6.33-1.66a11.86 11.86 0 005.65 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.16-3.48-8.4z"/></svg>
+				</a>
+				<a href="https://www.facebook.com/sharer/sharer.php?u={{ shareUrl|url_encode }}" target="_blank" rel="noopener" class="w-11 h-11 rounded-full bg-white ring-1 ring-rose-500/15 text-[#2b1117] flex items-center justify-center hover:bg-rose-500 hover:text-white hover:-translate-y-0.5 transition" aria-label="فيسبوك">
+					<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
+				</a>
+				<a href="https://twitter.com/intent/tweet?text={{ title|url_encode }}&url={{ shareUrl|url_encode }}" target="_blank" rel="noopener" class="w-11 h-11 rounded-full bg-white ring-1 ring-rose-500/15 text-[#2b1117] flex items-center justify-center hover:bg-rose-500 hover:text-white hover:-translate-y-0.5 transition" aria-label="X">
+					<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+				</a>
+				<button type="button" data-copy="{{ shareUrl }}" class="awal-copy-link relative w-11 h-11 rounded-full bg-white ring-1 ring-rose-500/15 text-[#2b1117] flex items-center justify-center hover:bg-rose-500 hover:text-white hover:-translate-y-0.5 transition" aria-label="نسخ الرابط">
+					<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.83 10.17a4 4 0 00-5.66 0l-3 3a4 4 0 105.66 5.66l1.1-1.1m-.76-4.9a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1.1 1.1"/></svg>
+					<span class="awal-copy-ok absolute -top-9 whitespace-nowrap rounded-full bg-[#2b1117] text-white text-xs px-3 py-1 opacity-0 transition pointer-events-none">تم النسخ</span>
+				</button>
+			</aside>
+
+			<div class="lg:col-span-10 lg:col-start-2 order-1 lg:order-2 relative bg-white rounded-[2rem] p-6 md:p-14 ring-1 ring-rose-500/10 shadow-xl shadow-rose-900/5 awal-reveal" dir="{{ isArabic ? 'rtl' : 'ltr' }}">
+				<span class="absolute top-0 {{ isArabic ? 'right-10 md:right-14' : 'left-10 md:left-14' }} h-1.5 w-24 rounded-b-full bg-rose-500" aria-hidden="true"></span>
+				<svg class="absolute -top-6 {{ isArabic ? 'left-8' : 'right-8' }} w-14 h-14 text-rose-500 bg-white rounded-full p-3 shadow-lg ring-1 ring-rose-500/10" fill="currentColor" viewbox="0 0 24 24" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+				<div id="awal-article-content" class="awal-prose max-w-3xl mx-auto {{ isArabic ? 'text-right' : 'text-justify' }}">
+					{{ content|raw }}
+				</div>
+				<div class="mt-12 flex items-center justify-center gap-3 text-rose-500" aria-hidden="true">
+					<span class="h-px w-16 bg-rose-500/30"></span>
+					<svg class="w-5 h-5" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
+					<span class="h-px w-16 bg-rose-500/30"></span>
+				</div>
+			</div>
+		</div>
+	{% endif %}
+
+	<!-- À lire aussi -->
+	{% if related|length %}
+		<section class="mt-20 md:mt-28">
+			<div class="text-center awal-reveal">
+				<span class="awal-eyebrow">اقرأ أيضًا</span>
+				<h2 class="awal-display text-3xl md:text-4xl font-bold text-[#2b1117] mt-5">{{ relatedTitle|default('من العدد نفسه') }}</h2>
+			</div>
+			<div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+				{% for item in related|slice(0, 3) %}
+					<a href="{{ item.url }}" class="group flex flex-col rounded-3xl overflow-hidden bg-white shadow-md ring-1 ring-rose-500/10 hover:shadow-2xl hover:-translate-y-1 hover:ring-rose-500/30 transition duration-300 awal-reveal" style="--d: {{ loop.index0 }}">
+						<div class="relative h-48 overflow-hidden bg-rose-100">
+							{% if item.image %}
+								<img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"/>
+							{% else %}
+								<div class="w-full h-full bg-gradient-to-br from-rose-400 to-[#2b1117] flex items-center justify-center">
+									<svg class="w-10 h-10 text-white/60" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
+								</div>
+							{% endif %}
+						</div>
+						<div class="p-6 text-right flex-1 flex flex-col">
+							<h3 class="awal-display text-xl font-bold text-[#2b1117] leading-snug group-hover:text-rose-600 transition">{{ item.title }}</h3>
+							{% if item.subtitle %}
+								<p class="mt-2 text-[#6f5a5f] line-clamp-2">{{ item.subtitle }}</p>
+							{% endif %}
+							<span class="mt-auto pt-5 inline-flex items-center gap-2 text-rose-600 font-semibold">
+								اقرأ
+								<svg class="awal-arrow w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+							</span>
+						</div>
+					</a>
+				{% endfor %}
+			</div>
+		</section>
+	{% endif %}
+
+	<div class="mt-16 text-center awal-reveal">
+		<a href="{{ back.url }}" class="awal-btn-ghost">
+			{{ back.label }}
+			<svg class="awal-arrow w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+		</a>
+	</div>
+</article>
+
+<script>
+	(function () {
+const bar = document.getElementById('awal-read-progress');
+const content = document.getElementById('awal-article-content');
+if (bar) {
+const update = () => {
+const el = content || document.body;
+const rect = el.getBoundingClientRect();
+const total = rect.height - window.innerHeight * 0.6;
+const done = Math.min(Math.max(- rect.top + window.innerHeight * 0.4, 0), Math.max(total, 1));
+bar.style.width = (done / Math.max(total, 1) * 100) + '%';
+};
+window.addEventListener('scroll', update, {passive: true});
+window.addEventListener('resize', update);
+update();
+}
+document.querySelectorAll('.awal-copy-link').forEach(btn => {
+btn.addEventListener('click', () => {
+if (! navigator.clipboard) {
+return;
+}
+navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+const ok = btn.querySelector('.awal-copy-ok');
+if (ok) {
+ok.classList.remove('opacity-0');
+setTimeout(() => ok.classList.add('opacity-0'), 1600);
+}
+});
+});
+});
+})();
+</script>

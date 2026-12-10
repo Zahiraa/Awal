@@ -1,0 +1,85 @@
+{% extends 'public.html.twig' %}
+
+{% block title %}
+	أرشيف أوال فيمينا
+{% endblock %}
+
+{% set mois = {
+	'01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': 'أبريل', '05': 'مايو', '06': 'يونيو',
+	'07': 'يوليو', '08': 'أغسطس', '09': 'سبتمبر', '10': 'أكتوبر', '11': 'نوفمبر', '12': 'ديسمبر'
+} %}
+
+{% block page_content %}
+	{% set archives = contenuArchive|default([]) %}
+
+	<!-- En-tête -->
+	<section class="awal-page-hero awal-reveal">
+		<span class="awal-hero-ring awal-spin w-[26rem] h-[26rem] -top-48 -left-40 border-dashed"></span>
+		<span class="awal-hero-ring w-72 h-72 -bottom-40 -right-24"></span>
+
+		<div class="relative">
+			<span class="awal-eyebrow">الأرشيف</span>
+			<h1 class="awal-display text-5xl md:text-7xl font-bold text-[#2b1117] mt-6">أرشيف أوال فيمينا</h1>
+			<p class="mt-6 text-lg md:text-2xl text-[#6f5a5f] max-w-2xl mx-auto leading-relaxed">
+				استكشف أعدادنا السابقة وتصفح مواضيعنا المتنوعة
+			</p>
+			{% if archives is not empty %}
+				<p class="mt-8 inline-flex items-center gap-3 rounded-full bg-rose-500/10 text-rose-600 px-5 py-2 font-semibold">
+					<span class="awal-display text-2xl">{{ archives|length }}</span>
+					عددًا في الأرشيف
+				</p>
+			{% endif %}
+		</div>
+	</section>
+
+	{% if archives is empty %}
+		<div class="mt-16 text-center awal-reveal">
+			<div class="mx-auto w-20 h-20 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center awal-float">
+				<svg class="w-9 h-9" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m6 4.125h4.5M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+			</div>
+			<p class="mt-6 text-xl text-[#6f5a5f]">لا توجد أعداد في الأرشيف حاليًا.</p>
+		</div>
+	{% else %}
+		<!-- Numéros groupés par année -->
+		{% set annee = null %}
+		{% for item in archives %}
+			{% set y = item.createdAt|date('Y') %}
+			{% if y != annee %}
+				{% if annee is not null %}
+					</div>
+				{% endif %}
+				{% set annee = y %}
+				<div class="mt-20 mb-8 flex items-center gap-5 awal-reveal">
+					<span class="awal-display text-5xl md:text-6xl font-bold text-rose-500">{{ y }}</span>
+					<span class="h-px flex-1 bg-gradient-to-l from-rose-500/40 to-transparent"></span>
+				</div>
+				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+			{% endif %}
+
+			<a href="{{ path('app_contenu_numero_archive_list', {'id': item.id}) }}" class="group awal-card relative overflow-hidden p-8 flex flex-col min-h-[15rem] awal-reveal" style="--d: {{ loop.index0 % 6 }}">
+				<!-- Grand numéro du mois en filigrane -->
+				<span class="absolute -left-2 -bottom-8 awal-display text-[9rem] leading-none font-bold text-rose-500/[0.07] group-hover:text-rose-500/15 transition duration-500 select-none">{{ item.createdAt|date('m') }}</span>
+
+				<div class="relative flex items-center justify-between">
+					<span class="inline-flex items-center gap-2 rounded-full bg-rose-50 text-rose-600 px-4 py-1.5 text-sm font-semibold">
+						<svg class="w-4 h-4" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+						{{ mois[item.createdAt|date('m')] }} {{ y }}
+					</span>
+					<span class="w-11 h-11 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center group-hover:bg-rose-500 group-hover:text-white group-hover:-translate-x-1 transition duration-300">
+						<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+					</span>
+				</div>
+
+				<h2 class="relative awal-display text-2xl md:text-3xl font-bold text-[#2b1117] mt-8 group-hover:text-rose-600 transition">{{ item.title }}</h2>
+
+				<span class="relative mt-auto pt-6 text-sm font-semibold text-rose-600 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition duration-300">
+					تصفّح العدد
+				</span>
+			</a>
+
+			{% if loop.last %}
+				</div>
+			{% endif %}
+		{% endfor %}
+	{% endif %}
+{% endblock %}

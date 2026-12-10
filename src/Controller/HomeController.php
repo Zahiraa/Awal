@@ -33,7 +33,7 @@ class HomeController extends DefaultController
     }
 
     #[Route(path: '/', name: 'home')]
-    public function home(ArticleRepository $articleRepository, ContenuRepository $contenuRepository, ContenuDiscussionRepository $contenuDiscussionRepository, TexteRepository $texteRepository, OpinionRepository $opinionRepository, AboutRepository $aboutRepository, AuthorRepository $authorRepository,Mailler $mailler,Request $request): Response
+    public function home(ArticleRepository $articleRepository, ContenuRepository $contenuRepository, ContenuDiscussionRepository $contenuDiscussionRepository, TexteRepository $texteRepository, OpinionRepository $opinionRepository, AboutRepository $aboutRepository, AuthorRepository $authorRepository): Response
     {
         $contenu = $contenuRepository->findContentCurrentOrPreviousMonth();
         // archive contenu all published contenu different than current month
@@ -48,22 +48,8 @@ class HomeController extends DefaultController
         $audiosOnly = array_filter($textesList, fn($t) => $t->getType() === 'audio');
         $opinion = $opinionRepository->findLastOpinion();
         $about = $aboutRepository->findLastAbout();
-        $authors= $authorRepository->findAll();
-
-        $contact = new ContactDTO();
-        $form = $this->createForm(ContactForm::class, $contact);
-        $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid()) {
-            $context = ['admin' => $this->getParameter('mailer_from_name'), 'contact' => $contact];
-            $response= $mailler->sendTemplateContactEmail($contact->getEmail(), $contact->getSubject(), 'emails/contact.html.twig',$context );
-            if($response['status'] === 'success') {
-                $this->addSuccessMessage($response['message']);
-            } else {
-                $this->addErrorMessage($response['message']);
-            }
-
-            return $this->redirectToRoute('home');
-        }
+        // même ordre que la page /author/list : de la plus récente à la plus ancienne
+        $authors = $authorRepository->findBy([], ['createdAt' => 'DESC']);
 
         return $this->render('home/index.html.twig', [
             'contenu' => $contenu,
@@ -74,8 +60,22 @@ class HomeController extends DefaultController
             'opinion' => $opinion,
             'about' => $about,
             'authors' => $authors,
-            'form' => $form,
         ]);
+    }
+
+    #[Route(path: '/archive', name: 'archive', methods: ['GET'])]
+    public function archive(ContenuRepository $contenuRepository): Response
+    {
+        return $this->render('archive/index.html.twig', [
+            'contenuArchive' => $contenuRepository->findAllArchive(),
+        ]);
+    }
+
+    // هيئة التحرير
+    #[Route(path: '/contact', name: 'contact', methods: ['GET'])]
+    public function contact(): Response
+    {
+        return $this->render('contact/editorial.html.twig');
     }
 
     #[Route(path: '/about', name: 'about', methods: ['GET'])]

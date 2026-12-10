@@ -16,7 +16,7 @@
 	{% include 'home/sections/about.html.twig' %}
 
 
-	{% include 'home/sections/contact.html.twig' with { 'form': form } %}
+	{% include 'home/sections/editorial.html.twig' %}
 
 
 	<script>
@@ -29,14 +29,6 @@ if (target) {
 target.scrollIntoView({behavior: "smooth", block: "start"});
 }
 });
-});
-
-// Character counter for textarea
-const textarea = document.querySelector("textarea");
-const charCount = textarea.nextElementSibling.querySelector("span:last-child");
-
-textarea.addEventListener("input", function () {
-charCount.textContent = this.value.length;
 });
 	</script>
 

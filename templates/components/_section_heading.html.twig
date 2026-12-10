@@ -1,0 +1,16 @@
+{# paramètres :
+    - eyebrow : petite étiquette au-dessus du titre (optionnel)
+    - title : titre de la section
+    - subtitle : texte sous le titre (optionnel)
+    - align : 'center' (défaut) ou 'start'
+#}
+{% set align = align|default('center') %}
+<div class="awal-reveal {{ align == 'center' ? 'text-center mx-auto' : 'text-right' }} max-w-3xl mb-14 md:mb-20">
+	{% if eyebrow is defined and eyebrow %}
+		<span class="awal-eyebrow mb-6">{{ eyebrow }}</span>
+	{% endif %}
+	<h2 class="awal-display text-4xl md:text-6xl font-bold text-[#2b1117]">{{ title }}</h2>
+	{% if subtitle is defined and subtitle %}
+		<p class="mt-5 text-lg md:text-xl text-[#6f5a5f] leading-relaxed">{{ subtitle }}</p>
+	{% endif %}
+</div>

@@ -1,14 +1,30 @@
 {% extends 'public.html.twig' %}
 
 {% block title %}
-	textes
+	نصوص أوال فيمينا
 {% endblock %}
 
 {% block page_content %}
-	{% for texte in textes %}
-		<ul>
-			<li>{{ texte.title }}</li>
-			<li>{{ texte.subTitle }}</li>
-		</ul>
-	{% endfor %}
+	{% include 'components/_article_header.html.twig' with {
+		'eyebrow': 'نصوص',
+		'title': 'نصوص أوال فيمينا',
+		'subtitle': 'مجموعة من النصوص الأدبية والإبداعية المميزة'
+	} %}
+
+	<div class="max-w-4xl mx-auto mt-16 md:mt-20 space-y-4">
+		{% for texte in textes %}
+			<a href="{{ path('app_texte_show_front', {'id': texte.id}) }}" class="group awal-card flex items-center gap-6 p-6 md:p-8 awal-reveal">
+				<span class="awal-display text-4xl font-bold text-rose-500/30 group-hover:text-rose-500 transition">{{ '%02d'|format(loop.index) }}</span>
+				<div class="flex-1 text-right">
+					<h2 class="awal-display text-xl md:text-2xl font-bold text-[#2b1117] group-hover:text-rose-600 transition">{{ texte.title }}</h2>
+					{% if texte.subTitle %}
+						<p class="text-[#6f5a5f] mt-1 line-clamp-1">{{ texte.subTitle }}</p>
+					{% endif %}
+				</div>
+				<svg class="w-5 h-5 text-rose-500 opacity-0 group-hover:opacity-100 transition" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+			</a>
+		{% else %}
+			<p class="text-center text-[#6f5a5f] py-16">لا توجد نصوص حالياً.</p>
+		{% endfor %}
+	</div>
 {% endblock %}

@@ -1,27 +1,21 @@
 {% extends 'base.html.twig' %}
 
+{% block head_stylesheets %}
+	{{ parent() }}
+	{% include 'components/_theme.html.twig' %}
+{% endblock %}
+
 {% block body %}
-	<main class="min-h-screen bg-white">
+	<main class="awal min-h-screen" dir="rtl" lang="ar">
 
 		{% include 'components/navbar.html.twig' %}
 		{% block content %}
-			<div
-				class="relative overflow-hidden">
-				<!-- Background Pattern -->
-				<div class="absolute inset-0 opacity-[0.03] pointer-events-none">
-					<div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, #c71e3aff 35px, #c71e3aff 36px);"></div>
-					<div class="absolute inset-0" style="background-image: repeating-linear-gradient(-45deg, transparent, transparent 50px, #c71e3aff 50px, #c71e3aff 51px);"></div>
-				</div>
+			<div class="relative overflow-hidden">
+				<!-- Halos décoratifs -->
+				<div class="pointer-events-none absolute -top-40 -left-40 w-[32rem] h-[32rem] rounded-full bg-rose-500/10 blur-3xl"></div>
+				<div class="pointer-events-none absolute top-1/2 -right-48 w-[28rem] h-[28rem] rounded-full bg-rose-500/10 blur-3xl"></div>
 
-				<!-- Random Decorative Lines -->
-				<div class="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
-					<div class="absolute w-px h-64 bg-rose-800 rotate-[30deg] -top-12 left-[5%]"></div>
-					<div class="absolute w-px h-96 bg-rose-800 rotate-[60deg] -bottom-24 left-[15%]"></div>
-					<div class="absolute w-px h-64 bg-rose-800 rotate-[-45deg] top-1/2 right-[5%]"></div>
-					<div class="absolute w-px h-48 bg-rose-800 rotate-[15deg] bottom-10 right-[15%]"></div>
-				</div>
-
-				<div class="relative z-10 max-w-7xl mx-auto px-4 py-8 sm:px-4">
+				<div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-10 md:py-16">
 					{% block page_content %}{% endblock %}
 				</div>
 			</div>

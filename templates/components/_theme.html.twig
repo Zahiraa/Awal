@@ -1,0 +1,380 @@
+{# Refonte publique : styles partagés par toutes les pages publiques.
+   Chargé depuis public.html.twig uniquement (l'admin n'est pas concerné).
+   Couleur principale : rose-500 (#f43f5e). #}
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"/>
+<style>
+	:root {
+		--awal-rose: #f43f5e;
+		--awal-rose-600: #e11d48;
+		--awal-rose-100: #ffe4e6;
+		--awal-rose-50: #fff1f2;
+		--awal-cream: #fff8f6;
+		--awal-sand: #f8ece8;
+		--awal-ink: #2b1117;
+		--awal-muted: #6f5a5f;
+	}
+
+	.awal,
+	.awal * {
+		font-family: "Amiri", serif;
+	}
+	.awal {
+		background: var(--awal-cream);
+		color: var(--awal-ink);
+	}
+	.awal .awal-display,
+	.awal .awal-display * {
+		font-family: "Amiri", serif;
+		line-height: 1.2;
+		letter-spacing: 0;
+	}
+
+	/* Étiquette au-dessus des titres */
+	.awal-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: .6rem;
+		padding: .4rem 1rem;
+		border-radius: 999px;
+		border: 1px solid rgba(244, 63, 94, .25);
+		background: rgba(255, 255, 255, .7);
+		color: var(--awal-rose-600);
+		font-size: .875rem;
+		font-weight: 600;
+	}
+	.awal-eyebrow::before {
+		content: "";
+		width: .45rem;
+		height: .45rem;
+		border-radius: 999px;
+		background: var(--awal-rose);
+	}
+	.awal-eyebrow--light {
+		background: rgba(255, 255, 255, .12);
+		border-color: rgba(255, 255, 255, .35);
+		color: #fff;
+	}
+	.awal-eyebrow--light::before {
+		background: #fff;
+	}
+
+	/* Boutons pilules */
+	.awal-btn,
+	.awal-btn-ghost,
+	.awal-btn-light {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: .75rem;
+		padding: .9rem 1.75rem;
+		border-radius: 999px;
+		font-weight: 600;
+		transition: transform .3s ease, background-color .3s ease, color .3s ease, box-shadow .3s ease;
+	}
+	.awal-btn {
+		background: var(--awal-rose);
+		color: #fff;
+		box-shadow: 0 12px 30px -12px rgba(244, 63, 94, .7);
+	}
+	.awal-btn:hover {
+		background: var(--awal-rose-600);
+		transform: translateY(-2px);
+	}
+	.awal-btn-ghost {
+		border: 1px solid rgba(43, 17, 23, .18);
+		color: var(--awal-ink);
+		background: rgba(255, 255, 255, .6);
+	}
+	.awal-btn-ghost:hover {
+		border-color: var(--awal-rose);
+		color: var(--awal-rose-600);
+		transform: translateY(-2px);
+	}
+	.awal-btn-light {
+		background: #fff;
+		color: var(--awal-rose-600);
+	}
+	.awal-btn-light:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .35);
+	}
+	.awal-btn .awal-arrow,
+	.awal-btn-ghost .awal-arrow,
+	.awal-btn-light .awal-arrow,
+	.awal-link .awal-arrow {
+		transition: transform .3s ease;
+	}
+	.awal-btn:hover .awal-arrow,
+	.awal-btn-ghost:hover .awal-arrow,
+	.awal-btn-light:hover .awal-arrow,
+	.awal-link:hover .awal-arrow {
+		transform: translateX(-4px);
+	}
+
+	/* Cadres en arche pour les images */
+	.awal-arch {
+		border-radius: 999px 999px 1.75rem 1.75rem;
+		overflow: hidden;
+	}
+	.awal-arch-sm {
+		border-radius: 999px 999px 1rem 1rem;
+		overflow: hidden;
+	}
+
+	/* Cartes */
+	.awal-card {
+		background: #fff;
+		border: 1px solid rgba(244, 63, 94, .12);
+		border-radius: 1.75rem;
+		transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+	}
+	.awal-card:hover {
+		transform: translateY(-4px);
+		border-color: rgba(244, 63, 94, .35);
+		box-shadow: 0 24px 50px -30px rgba(43, 17, 23, .35);
+	}
+	.awal-img-zoom img {
+		transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+	}
+	.awal-img-zoom:hover img {
+		transform: scale(1.06);
+	}
+
+	/* Hero */
+	.awal-hero {
+		position: relative;
+		overflow: hidden;
+		background: radial-gradient(1200px 600px at 85% 0%, rgba(244, 63, 94, .14), transparent 60%),
+			radial-gradient(900px 500px at 0% 100%, rgba(244, 63, 94, .10), transparent 60%),
+			var(--awal-cream);
+	}
+	.awal-hero-title {
+		font-size: clamp(3.5rem, 9vw, 8.5rem);
+	}
+	.awal-hero-ring {
+		position: absolute;
+		border: 1px solid rgba(244, 63, 94, .22);
+		border-radius: 999px;
+		pointer-events: none;
+	}
+	.awal-float {
+		animation: awal-float 6s ease-in-out infinite;
+	}
+	.awal-float-delay {
+		animation-delay: -3s;
+	}
+	.awal-spin {
+		animation: awal-spin 22s linear infinite;
+	}
+	@keyframes awal-float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-14px);
+		}
+	}
+	@keyframes awal-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	/* Bandeau défilant */
+	.awal-marquee {
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	.awal-marquee-track {
+		display: inline-flex;
+		gap: 3rem;
+		padding-inline-end: 3rem;
+		animation: awal-marquee 40s linear infinite;
+	}
+	@keyframes awal-marquee {
+		to {
+			transform: translateX(50%);
+		}
+	}
+
+	/* Apparition au défilement (uniquement si JS actif) */
+	.awal-js .awal-reveal {
+		opacity: 0;
+		transform: translateY(28px);
+		transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+	}
+	.awal-js .awal-reveal.is-visible {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* Contenu éditorial (remplace prose, plugin non chargé) */
+	.awal-prose {
+		font-size: 1.15rem;
+		line-height: 2;
+		color: #3d2a2f;
+	}
+	.awal-prose > * + * {
+		margin-top: 1.25em;
+	}
+	.awal-prose h1,
+	.awal-prose h2,
+	.awal-prose h3,
+	.awal-prose h4 {
+		font-family: "Amiri", serif;
+		color: var(--awal-ink);
+		font-weight: 700;
+		line-height: 1.35;
+		margin-top: 1.8em;
+	}
+	.awal-prose h1 {
+		font-size: 2.2rem;
+	}
+	.awal-prose h2 {
+		font-size: 1.85rem;
+	}
+	.awal-prose h3 {
+		font-size: 1.5rem;
+	}
+	.awal-prose a {
+		color: var(--awal-rose-600);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.awal-prose blockquote {
+		border-inline-start: 3px solid var(--awal-rose);
+		padding: .5rem 1.5rem;
+		font-family: "Amiri", serif;
+		font-size: 1.45rem;
+		color: var(--awal-ink);
+	}
+	.awal-prose ul {
+		list-style: disc;
+		padding-inline-start: 1.5rem;
+	}
+	.awal-prose ol {
+		list-style: decimal;
+		padding-inline-start: 1.5rem;
+	}
+	.awal-prose img {
+		max-width: 100%;
+		height: auto;
+		border-radius: 1.25rem;
+	}
+	.awal-prose * {
+		background-color: transparent !important;
+	}
+
+	/* Formulaires */
+	.awal-input {
+		width: 100%;
+		padding: 1rem 1.25rem;
+		border-radius: 1rem;
+		border: 1px solid rgba(43, 17, 23, .12);
+		background: var(--awal-cream);
+		text-align: right;
+		transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+	}
+	.awal-input:focus {
+		outline: none;
+		background: #fff;
+		border-color: var(--awal-rose);
+		box-shadow: 0 0 0 4px rgba(244, 63, 94, .15);
+	}
+
+	/* Apparition décalée : style="--d: 3" => délai de 3 x 90ms */
+	.awal-js .awal-reveal[style*="--d"] {
+		transition-delay: calc(var(--d, 0) * 90ms);
+	}
+
+	/* Barres audio animées (podcast) */
+	.awal-wave {
+		display: block;
+		width: 4px;
+		height: 100%;
+		border-radius: 4px;
+		background: currentColor;
+		opacity: .8;
+		transform-origin: bottom;
+		animation: awal-wave 1.1s ease-in-out infinite;
+	}
+	.awal-wave:nth-child(2) { animation-delay: -.9s; }
+	.awal-wave:nth-child(3) { animation-delay: -.6s; }
+	.awal-wave:nth-child(4) { animation-delay: -.3s; }
+	.awal-wave:nth-child(5) { animation-delay: -.75s; }
+	@keyframes awal-wave {
+		0%, 100% { transform: scaleY(.3); }
+		50% { transform: scaleY(1); }
+	}
+
+	/* En-tête des pages intérieures */
+	.awal-page-hero {
+		position: relative;
+		overflow: hidden;
+		border-radius: 2.5rem;
+		padding: 4rem 1.5rem;
+		text-align: center;
+		background: radial-gradient(700px 300px at 85% 0%, rgba(244, 63, 94, .16), transparent 65%),
+			radial-gradient(600px 300px at 10% 100%, rgba(244, 63, 94, .12), transparent 65%),
+			#fff;
+		box-shadow: 0 30px 60px -45px rgba(43, 17, 23, .4);
+	}
+	@media (min-width: 768px) {
+		.awal-page-hero { padding: 5.5rem 3rem; }
+	}
+
+	/* Anneau qui pulse doucement (avatars) */
+	.awal-pulse-ring {
+		position: absolute;
+		inset: -6px;
+		border-radius: 999px;
+		border: 2px solid rgba(244, 63, 94, .35);
+		animation: awal-pulse 2.8s ease-out infinite;
+		pointer-events: none;
+	}
+	@keyframes awal-pulse {
+		0% { transform: scale(.95); opacity: .9; }
+		100% { transform: scale(1.15); opacity: 0; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.awal-float,
+		.awal-spin,
+		.awal-marquee-track,
+		.awal-wave,
+		.awal-pulse-ring {
+			animation: none;
+		}
+		.awal-js .awal-reveal {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+	}
+</style>
+<script>
+	(function () {
+document.documentElement.classList.add('awal-js');
+
+function awalReveal() {
+const items = document.querySelectorAll('.awal-reveal:not(.is-visible)');
+if (!('IntersectionObserver' in window)) {
+items.forEach(el => el.classList.add('is-visible'));
+return;
+}
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('is-visible');
+observer.unobserve(entry.target);
+}
+});
+}, {threshold: 0.12});
+items.forEach(el => observer.observe(el));
+}
+
+document.addEventListener('DOMContentLoaded', awalReveal);
+document.addEventListener('turbo:load', awalReveal);
+})();
+</script>

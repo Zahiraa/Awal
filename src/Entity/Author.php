@@ -40,6 +40,21 @@ class Author
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $biography = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?bool $isContribitor = null;
+
+    public function isContribitor(): ?bool
+    {
+        return $this->isContribitor;
+    }
+
+    public function setIsContribitor(?bool $isContribitor): static
+    {
+        $this->isContribitor = $isContribitor;
+
+        return $this;
+    }
+
     public function __construct()
     {
         $this->articles = new ArrayCollection();

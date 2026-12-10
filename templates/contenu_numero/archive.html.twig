@@ -1,0 +1,221 @@
+{% extends 'public.html.twig' %}
+
+{% block title %}
+	{{ contenu.title }}
+{% endblock %}
+
+{% set mois = {
+	'01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': 'أبريل', '05': 'مايو', '06': 'يونيو',
+	'07': 'يوليو', '08': 'أغسطس', '09': 'سبتمبر', '10': 'أكتوبر', '11': 'نوفمبر', '12': 'ديسمبر'
+} %}
+
+{% block page_content %}
+	{% import _self as m %}
+	{% set audioTypes = ['mpeg', 'wav', 'ogg', 'aac', 'mp3'] %}
+	{% set videoTypes = ['mp4', 'webm', 'quicktime', 'x-msvideo', 'x-matroska'] %}
+
+	{% set tabs = [
+		{'id': 'numeros', 'label': 'ملف العدد', 'count': contenu_numeros|length, 'icon': 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'},
+		{'id': 'discussions', 'label': 'حوار العدد', 'count': contenu_discussions|length, 'icon': 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z'},
+		{'id': 'textes', 'label': 'نصوص', 'count': textes|length, 'icon': 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z'},
+		{'id': 'articles', 'label': 'آراء', 'count': articles|length, 'icon': 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2h-1V3a1 1 0 00-1-1H3a1 1 0 00-1 1v14a3 3 0 003 3h14a1 1 0 001-1v-4a1 1 0 00-1-1zM11 7H6m5 4H6m13 1v5a1 1 0 01-1 1h-2v-3h2m0-3v3h-2v-3h2z'}
+	] %}
+
+	{# Onglet ouvert par défaut : la première catégorie qui contient quelque chose #}
+	{% set active = 'numeros' %}
+	{% for t in tabs|reverse %}
+		{% if t.count > 0 %}{% set active = t.id %}{% endif %}
+	{% endfor %}
+	{% set total = contenu_numeros|length + contenu_discussions|length + textes|length + articles|length %}
+
+	<style>
+		.awal-tab[aria-selected="true"] {
+			background: var(--awal-rose);
+			color: #fff;
+			box-shadow: 0 14px 30px -14px rgba(244, 63, 94, .8);
+		}
+		.awal-tab[aria-selected="true"] .awal-tab-count {
+			background: rgba(255, 255, 255, .22);
+			color: #fff;
+		}
+		.awal-panel {
+			animation: awal-panel-in .5s cubic-bezier(.2, .7, .2, 1);
+		}
+		@keyframes awal-panel-in {
+			from { opacity: 0; transform: translateY(16px); }
+			to { opacity: 1; transform: none; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.awal-panel { animation: none; }
+		}
+	</style>
+
+	<!-- En-tête -->
+	<section class="awal-page-hero awal-reveal">
+		<span class="awal-hero-ring awal-spin w-[26rem] h-[26rem] -top-48 -left-40 border-dashed"></span>
+		<span class="awal-hero-ring w-72 h-72 -bottom-40 -right-24"></span>
+		<span class="absolute -left-4 -bottom-16 awal-display text-[12rem] md:text-[16rem] leading-none font-bold text-rose-500/[0.06] select-none" aria-hidden="true">{{ contenu.createdAt|date('m') }}</span>
+
+		<div class="relative">
+			<a href="{{ path('archive') }}" class="inline-flex items-center gap-2 text-sm text-[#6f5a5f] hover:text-rose-600 transition mb-8">
+				<svg class="w-4 h-4 rotate-180" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+				العودة إلى الأرشيف
+			</a>
+			<div><span class="awal-eyebrow">من أرشيف أوال فيمينا</span></div>
+			<h1 class="awal-display text-4xl md:text-6xl lg:text-7xl font-bold text-[#2b1117] mt-6 leading-tight">{{ contenu.title }}</h1>
+
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+				<span class="inline-flex items-center gap-2 rounded-full bg-rose-500/10 text-rose-600 px-5 py-2 font-semibold">
+					<svg class="w-4 h-4" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+					{{ mois[contenu.createdAt|date('m')] }} {{ contenu.createdAt|date('Y') }}
+				</span>
+				{% if total > 0 %}
+					<span class="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-rose-500/15 text-[#2b1117] px-5 py-2">
+						<span class="awal-display text-xl font-bold text-rose-500">{{ total }}</span>
+						مادة في هذا العدد
+					</span>
+				{% endif %}
+			</div>
+		</div>
+	</section>
+
+	<!-- Onglets -->
+	<div class="sticky top-24 z-30 mt-12 md:mt-16 flex justify-center awal-reveal">
+		<div role="tablist" aria-label="أقسام العدد" class="flex gap-2 overflow-x-auto max-w-full p-2 rounded-full bg-white/85 backdrop-blur-md ring-1 ring-rose-500/10 shadow-xl shadow-rose-900/5">
+			{% for t in tabs %}
+				<button type="button" role="tab" id="tab-{{ t.id }}" aria-controls="section-{{ t.id }}" aria-selected="{{ t.id == active ? 'true' : 'false' }}" data-tab="{{ t.id }}" class="awal-tab shrink-0 inline-flex items-center gap-2.5 rounded-full px-5 py-3 font-semibold text-[#2b1117] hover:text-rose-600 transition duration-300">
+					<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="{{ t.icon }}"/></svg>
+					{{ t.label }}
+					<span class="awal-tab-count min-w-[1.75rem] h-7 px-2 rounded-full bg-rose-500/10 text-rose-600 text-sm flex items-center justify-center transition">{{ t.count }}</span>
+				</button>
+			{% endfor %}
+		</div>
+	</div>
+
+	{# Carte vide commune #}
+	{% macro empty() %}
+		<div class="col-span-full text-center py-16">
+			<div class="mx-auto w-20 h-20 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center awal-float">
+				<svg class="w-9 h-9" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m6 4.125h4.5M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+			</div>
+			<p class="mt-6 text-xl text-[#6f5a5f]">لا يوجد محتوى في هذا القسم حالياً.</p>
+		</div>
+	{% endmacro %}
+
+	{# Carte avec image en arche (ملف العدد، حوار العدد، نصوص) #}
+	{% macro card(url, image, title, subtitle, label, index) %}
+		<a href="{{ url }}" class="group flex flex-col awal-reveal" style="--d: {{ (index - 1) % 6 }}">
+			<div class="relative aspect-[4/5] awal-arch awal-img-zoom bg-rose-100 shadow-xl shadow-rose-900/5 ring-1 ring-rose-500/10">
+				<img src="{{ image ? asset('uploads/' ~ image.name) : asset('build/images/home/awal.jpeg') }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy"/>
+				<div class="absolute inset-0 bg-gradient-to-t from-[#2b1117]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+				<span class="absolute top-6 right-1/2 translate-x-1/2 awal-display w-14 h-14 rounded-full bg-white/90 backdrop-blur text-rose-500 text-xl font-bold flex items-center justify-center shadow">{{ '%02d'|format(index) }}</span>
+				<span class="absolute bottom-6 right-1/2 translate-x-1/2 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white text-rose-600 px-5 py-2 text-sm font-semibold shadow-lg opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition duration-500">
+					{{ label }}
+					<svg class="w-4 h-4" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+				</span>
+			</div>
+			<div class="pt-6 text-right flex-1">
+				<h3 class="awal-display text-2xl md:text-3xl font-bold text-[#2b1117] group-hover:text-rose-600 transition">{{ title }}</h3>
+				{% if subtitle %}
+					<p class="text-[#6f5a5f] leading-relaxed mt-3 line-clamp-3">{{ subtitle }}</p>
+				{% endif %}
+			</div>
+		</a>
+	{% endmacro %}
+
+	<div class="mt-12 md:mt-16">
+		<!-- ملف العدد -->
+		<div id="section-numeros" role="tabpanel" aria-labelledby="tab-numeros" class="awal-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 {{ active != 'numeros' ? 'hidden' }}">
+			{% for item in contenu_numeros %}
+				{{ m.card(path('app_contenu_numero_show', {'id': item.id}), item.image, item.title, item.subTitle, 'اقرأ المزيد', loop.index) }}
+			{% else %}
+				{{ m.empty() }}
+			{% endfor %}
+		</div>
+
+		<!-- حوار العدد -->
+		<div id="section-discussions" role="tabpanel" aria-labelledby="tab-discussions" class="awal-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 {{ active != 'discussions' ? 'hidden' }}">
+			{% for item in contenu_discussions %}
+				{{ m.card(path('app_contenu_discussion_show', {'id': item.id}), item.image, item.title, item.subTitle, 'اقرأ الحوار', loop.index) }}
+			{% else %}
+				{{ m.empty() }}
+			{% endfor %}
+		</div>
+
+		<!-- نصوص -->
+		<div id="section-textes" role="tabpanel" aria-labelledby="tab-textes" class="awal-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 {{ active != 'textes' ? 'hidden' }}">
+			{% for item in textes %}
+				{{ m.card(path('app_texte_show_front', {'id': item.id}), item.image, item.title, item.subTitle, item.type == 'audio' ? 'استمع' : 'اقرأ النص', loop.index) }}
+			{% else %}
+				{{ m.empty() }}
+			{% endfor %}
+		</div>
+
+		<!-- آراء -->
+		<div id="section-articles" role="tabpanel" aria-labelledby="tab-articles" class="awal-panel grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 {{ active != 'articles' ? 'hidden' }}">
+			{% for item in articles %}
+				<a href="{{ path('article_show', {'id': item.id}) }}" class="group awal-card relative overflow-hidden p-7 md:p-8 flex gap-6 items-start awal-reveal" style="--d: {{ loop.index0 % 6 }}">
+					<span class="absolute -left-3 -bottom-10 awal-display text-[8rem] leading-none font-bold text-rose-500/[0.06] group-hover:text-rose-500/15 transition duration-500 select-none" aria-hidden="true">”</span>
+
+					<div class="relative shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden ring-4 ring-rose-50 bg-gradient-to-br from-rose-400 to-rose-600">
+						{% if item.author and item.author.image %}
+							<img src="{{ asset('uploads/' ~ item.author.image.name) }}" alt="{{ item.author.name }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy"/>
+						{% else %}
+							<img src="{{ asset('build/images/home/author.svg') }}" alt="" class="w-full h-full object-cover"/>
+						{% endif %}
+					</div>
+
+					<div class="relative flex-1 text-right">
+						{% if item.author %}
+							<p class="text-sm font-semibold text-rose-600">{{ item.author.name }}</p>
+						{% endif %}
+						<h3 class="awal-display text-2xl font-bold text-[#2b1117] mt-1 group-hover:text-rose-600 transition">{{ item.titre }}</h3>
+						<p class="text-[#6f5a5f] leading-relaxed mt-3 line-clamp-3">
+							{% if item.media and item.media.extension in videoTypes %}
+								<span class="inline-flex items-center gap-2 text-rose-600 font-semibold">
+									<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+									شاهد الفيديو
+								</span>
+							{% elseif item.media and item.media.extension in audioTypes %}
+								<span class="inline-flex items-center gap-2 text-rose-600 font-semibold">
+									<span class="flex items-end gap-0.5 h-4" aria-hidden="true"><i class="awal-wave"></i><i class="awal-wave"></i><i class="awal-wave"></i><i class="awal-wave"></i></span>
+									استمع إلى التسجيل الصوتي
+								</span>
+							{% else %}
+								{{ item.content|striptags|slice(0, 150) }}...
+							{% endif %}
+						</p>
+					</div>
+				</a>
+			{% else %}
+				{{ m.empty() }}
+			{% endfor %}
+		</div>
+	</div>
+
+	<script>
+		(function () {
+const tabs = document.querySelectorAll('.awal-tab');
+tabs.forEach(tab => {
+tab.addEventListener('click', () => {
+tabs.forEach(t => {
+const selected = t === tab;
+t.setAttribute('aria-selected', selected ? 'true' : 'false');
+const panel = document.getElementById('section-' + t.dataset.tab);
+if (! panel) {
+return;
+}
+if (selected) { // relance l'animation d'entrée du panneau
+panel.classList.remove('hidden', 'awal-panel');
+void panel.offsetWidth;
+panel.classList.add('awal-panel');
+panel.querySelectorAll('.awal-reveal').forEach(el => el.classList.add('is-visible'));
+} else {
+panel.classList.add('hidden');
+}
+});
+});
+});
+})();
+	</script>
+{% endblock %}
