@@ -370,7 +370,13 @@ entry.target.classList.add('is-visible');
 observer.unobserve(entry.target);
 }
 });
-}, {threshold: 0.12});
+}, {
+// Seuil à 0 + marge basse : le bloc apparaît dès que son haut dépasse 10 % du bas de l'écran.
+// Un seuil en pourcentage (ex. 0.12) n'est jamais atteint par les blocs plus hauts
+// que l'écran (textes longs sur mobile), qui restaient alors invisibles.
+threshold: 0,
+rootMargin: '0px 0px -10% 0px'
+});
 items.forEach(el => observer.observe(el));
 }
 
