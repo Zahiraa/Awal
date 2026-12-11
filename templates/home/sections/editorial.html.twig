@@ -1,0 +1,48 @@
+<!-- هيئة التحرير : renvoi vers la page /contact -->
+<section id="editorial" class="scroll-mt-24 py-24 md:py-32 bg-white">
+	<div class="max-w-7xl mx-auto px-5 sm:px-8">
+		<div class="relative overflow-hidden rounded-[2.5rem] bg-[#2b1117] text-white px-6 py-16 md:px-16 md:py-20 awal-reveal">
+			<!-- Décor -->
+			<span class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-rose-500/25 blur-3xl" aria-hidden="true"></span>
+			<span class="absolute -bottom-28 -right-20 w-72 h-72 rounded-full bg-rose-500/20 blur-3xl" aria-hidden="true"></span>
+			<span class="awal-hero-ring awal-spin w-[30rem] h-[30rem] -top-56 -right-40 border-dashed !border-white/15" aria-hidden="true"></span>
+
+			<div class="relative grid lg:grid-cols-12 gap-12 items-center">
+				<!-- Texte -->
+				<div class="lg:col-span-7 text-right">
+					<span class="awal-eyebrow awal-eyebrow--light">هيئة التحرير</span>
+					<h2 class="awal-display text-4xl md:text-6xl font-bold mt-6 leading-tight">من يصنع أوال فيمينا</h2>
+					<p class="mt-6 text-lg md:text-xl text-white/75 leading-loose max-w-2xl">
+						تعرّفوا على هيئة تحرير المجلة، وساهمن في إثراء محتواها بإرسال نصوصكنّ ومقالاتكنّ.
+					</p>
+
+					<div class="mt-10 flex flex-wrap gap-4">
+						<a href="{{ path('contact') }}" class="awal-btn">
+							اكتشف هيئة التحرير
+							<svg class="awal-arrow w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+						</a>
+						<a href="mailto:feminaawal@gmail.com" class="awal-btn-ghost !bg-white/10 !text-white !border-white/25 hover:!border-white" dir="ltr">
+							<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+							feminaawal@gmail.com
+						</a>
+					</div>
+				</div>
+
+				<!-- Visuel : icône + avatars -->
+				<a href="{{ path('contact') }}" class="lg:col-span-5 group flex flex-col items-center" aria-label="هيئة التحرير">
+					<div class="relative">
+						<span class="awal-pulse-ring !border-white/30"></span>
+						<div class="relative w-36 h-36 md:w-44 md:h-44 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 flex items-center justify-center shadow-2xl shadow-rose-500/30 awal-float group-hover:scale-105 transition duration-500">
+							<svg class="w-16 h-16 md:w-20 md:h-20" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+						</div>
+					</div>
+					<div class="mt-10 flex -space-x-3 space-x-reverse" aria-hidden="true">
+						{% for i in 1..5 %}
+							<span class="w-11 h-11 rounded-full border-4 border-[#2b1117] bg-rose-{{ [200, 300, 400, 300, 200][i - 1] }} awal-float" style="animation-delay: -{{ i * 0.6 }}s"></span>
+						{% endfor %}
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

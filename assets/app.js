@@ -83,6 +83,19 @@ function initializeCounterAnimations() {
 
 
 
+// Open/close the mobile menu and keep the button state (icon + aria) in sync
+function setMobileMenu(open) {
+  const button = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+  if (!button || !menu) return;
+
+  menu.classList.toggle("hidden", !open);
+  button.setAttribute("aria-expanded", open ? "true" : "false");
+  button.querySelector("[data-icon='open']")?.classList.toggle("hidden", open);
+  button.querySelector("[data-icon='close']")?.classList.toggle("hidden", !open);
+}
+window.setMobileMenu = setMobileMenu;
+
 // Main initialization function
 function initializeApp() {
   // Initialize counter animations
@@ -92,23 +105,25 @@ function initializeApp() {
   document.addEventListener("click", function (event) {
     const mobileMenuButton = document.getElementById("mobile-menu-button");
     const mobileMenu = document.getElementById("mobile-menu");
+    if (!mobileMenuButton || !mobileMenu) return;
 
     if (event.target.closest("#mobile-menu-button")) {
-      if (mobileMenu) {
-        mobileMenu.classList.contains("hidden")
-          ? mobileMenu.classList.remove("hidden")
-          : mobileMenu.classList.add("hidden");
-      }
+      setMobileMenu(mobileMenu.classList.contains("hidden"));
+      return;
     }
 
     // Close mobile menu when clicking outside
-    if (
-      mobileMenuButton &&
-      mobileMenu &&
-      !mobileMenuButton.contains(event.target) &&
-      !mobileMenu.contains(event.target)
-    ) {
-      mobileMenu.classList.add("hidden");
+    if (!mobileMenu.contains(event.target)) {
+      setMobileMenu(false);
+    }
+  });
+
+  // Close mobile menu with Escape and give focus back to the button
+  document.addEventListener("keydown", function (event) {
+    const mobileMenu = document.getElementById("mobile-menu");
+    if (event.key === "Escape" && mobileMenu && !mobileMenu.classList.contains("hidden")) {
+      setMobileMenu(false);
+      document.getElementById("mobile-menu-button")?.focus();
     }
   });
 

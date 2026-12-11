@@ -1,18 +1,51 @@
 <!-- Who Are We Section -->
-<section id="who" class="py-24 bg-gray-50">
-	<div class="max-w-5xl mx-auto px-6">
-		<h2 class="text-5xl font-bold text-center mb-16">
-			<span class="pink-underline">من نحن؟</span>
-		</h2>
+<section id="who" class="scroll-mt-24 py-24 md:py-32 bg-[#fff8f6] relative overflow-hidden">
+	<div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full bg-rose-500/5 blur-3xl"></div>
 
-		<div class="bg-white rounded-3xl p-12 shadow-custom-lg space-y-8 text-center leading-relaxed text-xl text-gray-700">
-			{% if about is defined and about is not empty %}
-				{{ about.content|raw }}
-			{% else %}
-				<div class="text-center text-gray-500 py-12">
-					لا يوجد محتوى حالياً.
+	<div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+		<div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+			<!-- Titre et citation -->
+			<div class="lg:col-span-5 text-right lg:sticky lg:top-32 awal-reveal">
+				<span class="awal-eyebrow">من نحن؟</span>
+				<h2 class="awal-display text-4xl md:text-6xl font-bold text-[#2b1117] mt-6">
+					أكثر من مجلة،
+					<span class="text-rose-500">مشروع ثقافي</span>
+				</h2>
+				<div class="mt-10 relative bg-rose-500 text-white rounded-[2rem] p-8 md:p-10 shadow-xl shadow-rose-500/20">
+					<svg class="absolute -top-5 right-8 w-12 h-12 text-rose-500 bg-white rounded-full p-2.5 shadow" fill="currentColor" viewbox="0 0 24 24" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+					<p class="awal-display text-2xl md:text-3xl leading-relaxed">
+						نؤمن بأهمية الكلمة في صناعة الوعي وبناء جسور التواصل بين المرأة وقضاياها المعاصرة.
+					</p>
 				</div>
-			{% endif %}
+			</div>
+
+			<!-- Texte -->
+			<div class="lg:col-span-7 awal-reveal">
+				<div class="bg-white rounded-[2rem] p-8 md:p-12 ring-1 ring-rose-500/10 shadow-sm">
+					{% if about is defined and about is not empty %}
+						<div class="awal-prose text-right">{{ about.content|raw }}</div>
+					{% else %}
+						<div class="awal-prose text-right space-y-8">
+							<p>
+								أوال فيمينا مجلة نسائية ثقافية شهرية تهدف إلى تسليط الضوء على قضايا المرأة المعاصرة من منظور ثقافي وفكري عميق. نسعى من خلال صفحاتنا إلى تقديم محتوى متنوع يجمع بين الأدب والفن والفكر والحوارات الهادفة.
+							</p>
+							<p>
+								تحت إدارة الكاتبة والصحفية
+								<span class="font-bold text-rose-500">نوال الوراني</span>، تلتزم المجلة بتقديم منصة للأصوات النسائية المبدعة في مختلف المجالات الثقافية والأدبية.
+							</p>
+							<p>
+								من خلال أقسامنا المتنوعة، نقدم مساحة للحوار والنقاش حول التعليم والثقافة والفن والأدب، مع التركيز على تجارب النساء وإبداعاتهن في مختلف المجالات.
+							</p>
+							<p>
+								أوال فيمينا ليست مجرد مجلة، بل هي
+								<span class="font-bold text-rose-500">مشروع ثقافي</span>
+								يسعى لتعزيز حضور المرأة في المشهد الثقافي العربي وإبراز دورها الفاعل في بناء مجتمع واع ومتنور.
+							</p>
+						</div>
+					{% endif %}
+				</div>
+			</div>
 		</div>
 	</div>
 </section>

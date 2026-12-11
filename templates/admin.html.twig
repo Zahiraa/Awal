@@ -1,170 +1,255 @@
 {% extends 'base.html.twig' %}
 
-{% block body %}
+{# Styles placés dans le body (et non dans head_stylesheets) : certaines pages admin
+   redéfinissent head_stylesheets sans parent(), elles les perdraient sinon. #}
+{% block admin_styles %}
+	{% include 'components/_theme.html.twig' %}
+	<style>
+		/* Admin : habillage visuel uniquement.
+		   Les pages admin ne sont pas modifiées : on restyle leurs éléments
+		   par CSS, limité à .awal-admin-main. */
+		.awal-admin-main {
+			background: var(--awal-cream);
+			color: var(--awal-ink);
+		}
+		.awal-admin-main h1 {
+			font-family: "Amiri", serif;
+			color: var(--awal-ink);
+			font-weight: 700;
+		}
+		/* Cartes et tableaux */
+		.awal-admin-main .table-box-shadow,
+		.awal-admin-main .container-table-box-shadow,
+		.awal-admin-main .shadow-sm.bg-white {
+			box-shadow: 0 20px 45px -35px rgba(43, 17, 23, .35);
+		}
+		.awal-admin-main .bg-white.rounded-lg,
+		.awal-admin-main .bg-white.rounded-md:not(.modal-content) {
+			border-radius: 1.25rem;
+		}
+		.awal-admin-main .container-table-box-shadow {
+			border-radius: 1.25rem 1.25rem 0 0;
+		}
+		.awal-admin-main thead {
+			background: var(--awal-rose-50) !important;
+			border-color: rgba(244, 63, 94, .12) !important;
+		}
+		.awal-admin-main thead th {
+			color: var(--awal-rose-600) !important;
+			font-weight: 700;
+		}
+		.awal-admin-main tbody tr {
+			border-color: rgba(43, 17, 23, .06) !important;
+		}
+		.awal-admin-main tbody tr:hover {
+			background: rgba(255, 241, 242, .6) !important;
+		}
+		/* Boutons principaux */
+		.awal-admin-main .bg-pink-600,
+		.awal-admin-main .bg-\[\#A81B60\],
+		.awal-admin-main .bg-primary-600 {
+			background-color: var(--awal-rose) !important;
+			box-shadow: 0 12px 26px -14px rgba(244, 63, 94, .8);
+			border-radius: 999px !important;
+			transition: transform .2s ease, background-color .2s ease;
+		}
+		.awal-admin-main .bg-pink-600:hover,
+		.awal-admin-main .bg-\[\#A81B60\]:hover,
+		.awal-admin-main .bg-primary-600:hover,
+		.awal-admin-main .hover\:bg-teal-700:hover {
+			background-color: var(--awal-rose-600) !important;
+			transform: translateY(-1px);
+		}
+		.awal-admin-main a.bg-white.border,
+		.awal-admin-main button.bg-gray-200 {
+			border-radius: 999px !important;
+		}
+		/* Couleurs teal héritées -> rose */
+		.awal-admin-main .text-teal-600,
+		.awal-admin-main .text-teal-700,
+		.awal-admin-main .hover\:text-teal-600:hover,
+		.awal-admin-main .hover\:text-teal-700:hover {
+			color: var(--awal-rose-600) !important;
+		}
+		.awal-admin-main .bg-teal-50,
+		.awal-admin-main .bg-teal-100 {
+			background-color: var(--awal-rose-50) !important;
+		}
+		.awal-admin-main [style*="#008780"] {
+			border-color: rgba(244, 63, 94, .35) !important;
+		}
+		/* Champs */
+		.awal-admin-main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+		.awal-admin-main select,
+		.awal-admin-main textarea {
+			border-radius: .85rem;
+			border-color: rgba(43, 17, 23, .14);
+			transition: border-color .2s ease, box-shadow .2s ease;
+		}
+		.awal-admin-main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):focus,
+		.awal-admin-main select:focus,
+		.awal-admin-main textarea:focus {
+			outline: none;
+			border-color: var(--awal-rose) !important;
+			box-shadow: 0 0 0 4px rgba(244, 63, 94, .15) !important;
+		}
+		.awal-admin-main input[type="checkbox"],
+		.awal-admin-main input[type="radio"] {
+			accent-color: var(--awal-rose);
+		}
+		/* Modales */
+		.awal-admin-main .modal-content {
+			border-radius: 1.5rem;
+		}
+		/* Sidebar */
+		.awal-admin-nav a {
+			position: relative;
+		}
+		.awal-admin-nav a[aria-current="page"]::before {
+			content: "";
+			position: absolute;
+			right: -1rem;
+			top: 50%;
+			width: 4px;
+			height: 60%;
+			transform: translateY(-50%);
+			border-radius: 4px 0 0 4px;
+			background: var(--awal-rose);
+		}
+		#admin-sidebar::-webkit-scrollbar {
+			width: 6px;
+		}
+		#admin-sidebar::-webkit-scrollbar-thumb {
+			background: rgba(255, 255, 255, .15);
+			border-radius: 6px;
+		}
+	</style>
+{% endblock %}
 
-	<div class="flex md:h-[94vh]" dir="rtl" lang="ar">
-		<button id="admin-mobile-menu-button" class="md:hidden fixed top-4 right-4 z-50 bg-[#A81B60] text-white p-2 rounded-md">
+{% block body %}
+	{{ block('admin_styles') }}
+
+	{# Menu : mêmes routes et même logique d'onglet actif qu'avant #}
+	{% set iconBook = 'M20 19.2852V16.2852H7C5.34315 16.2852 4 17.6283 4 19.2852M8.8 22.2852H16.8C17.9201 22.2852 18.4802 22.2852 18.908 22.0672C19.2843 21.8754 19.5903 21.5695 19.782 21.1931C20 20.7653 20 20.2053 20 19.0852V5.48516C20 4.36505 20 3.805 19.782 3.37718C19.5903 3.00085 19.2843 2.69489 18.908 2.50314C18.4802 2.28516 17.9201 2.28516 16.8 2.28516H8.8C7.11984 2.28516 6.27976 2.28516 5.63803 2.61214C5.07354 2.89976 4.6146 3.3587 4.32698 3.92318C4 4.56492 4 5.405 4 7.08516V17.4852C4 19.1653 4 20.0054 4.32698 20.6471C4.6146 21.2116 5.07354 21.6706 5.63803 21.9582C6.27976 22.2852 7.11984 22.2852 8.8 22.2852Z' %}
+	{% set iconCards = 'M6 15.2852L8 17.2852L12.5 12.7852M8 8.28516V5.48516C8 4.36505 8 3.805 8.21799 3.37718C8.40973 3.00085 8.71569 2.69489 9.09202 2.50314C9.51984 2.28516 10.0799 2.28516 11.2 2.28516H18.8C19.9201 2.28516 20.4802 2.28516 20.908 2.50314C21.2843 2.69489 21.5903 3.00085 21.782 3.37718C22 3.805 22 4.36505 22 5.48516V13.0852C22 14.2053 22 14.7653 21.782 15.1931C21.5903 15.5695 21.2843 15.8754 20.908 16.0672C20.4802 16.2852 19.9201 16.2852 18.8 16.2852H16M5.2 22.2852H12.8C13.9201 22.2852 14.4802 22.2852 14.908 22.0672C15.2843 21.8754 15.5903 21.5695 15.782 21.1931C16 20.7653 16 20.2053 16 19.0852V11.4852C16 10.3651 16 9.805 15.782 9.37718C15.5903 9.00085 15.2843 8.69489 14.908 8.50314C14.4802 8.28516 13.9201 8.28516 12.8 8.28516H5.2C4.0799 8.28516 3.51984 8.28516 3.09202 8.50314C2.71569 8.69489 2.40973 9.00085 2.21799 9.37718C2 9.805 2 10.3651 2 11.4852V19.0852C2 20.2053 2 20.7653 2.21799 21.1931C2.40973 21.5695 2.71569 21.8754 3.09202 22.0672C3.51984 22.2852 4.07989 22.2852 5.2 22.2852Z' %}
+	{% set menu = [
+		{'groupe': 'محتوى العدد', 'items': [
+			{'route': 'app_contenu_index', 'label': 'العدد', 'icon': iconBook},
+			{'route': 'app_admin_contenu_numero_index', 'label': 'ملف العدد', 'icon': iconBook},
+			{'route': 'app_admin_contenu_discussion_index', 'label': 'حوار العدد', 'icon': iconBook},
+			{'route': 'app_texte_index', 'label': 'نصوص آوال فيمينا', 'icon': iconBook}
+		]},
+		{'groupe': 'الآراء والكتّاب', 'items': [
+			{'route': 'app_admin_article_index', 'label': 'آراء آوال فيمينا', 'icon': iconCards},
+			{'route': 'app_author_index', 'label': 'كتاب الرأي', 'icon': iconCards},
+			{'route': 'app_opinion_index', 'label': 'رأينا', 'icon': iconCards}
+		]},
+		{'groupe': 'الموقع', 'items': [
+			{'route': 'app_admin_about_index', 'label': 'من نحن', 'icon': iconCards}
+		]}
+	] %}
+
+	<div class="flex min-h-screen md:h-screen" dir="rtl" lang="ar">
+		<button id="admin-mobile-menu-button" class="md:hidden fixed top-4 right-4 z-50 bg-rose-500 text-white p-2.5 rounded-full shadow-lg shadow-rose-500/30">
 			<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
 			</svg>
 		</button>
 
-		<div
-			id="admin-sidebar" class="w-68 bg-[#A81B60] text-white flex flex-col fixed md:relative inset-y-0 right-0 z-40 transform translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out md:flex h-[calc(var(--vh)_*_100)] lg:h-screen md:overflow-hidden lg:overflow-y-auto px-4 overflow-hidden">
-			<!-- Background Pattern -->
-			<div class="absolute inset-0 opacity-10 pointer-events-none">
-				<div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, white 35px, white 36px);"></div>
-				<div class="absolute inset-0" style="background-image: repeating-linear-gradient(-45deg, transparent, transparent 50px, white 50px, white 51px);"></div>
-			</div>
+		<div id="admin-sidebar" class="w-72 bg-[#2b1117] text-white flex flex-col fixed md:relative inset-y-0 right-0 z-40 transform translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out md:flex h-[calc(var(--vh)_*_100)] lg:h-screen overflow-y-auto overflow-x-hidden px-4">
+			<!-- Décor -->
+			<span class="pointer-events-none absolute -top-24 -left-24 w-64 h-64 rounded-full bg-rose-500/25 blur-3xl" aria-hidden="true"></span>
+			<span class="pointer-events-none absolute bottom-10 -right-24 w-56 h-56 rounded-full bg-rose-500/15 blur-3xl" aria-hidden="true"></span>
+			<span class="pointer-events-none absolute -top-32 -right-32 w-80 h-80 rounded-full border border-dashed border-white/10 awal-spin" aria-hidden="true"></span>
 
-			<!-- Random Decorative Lines -->
-			<div class="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
-				<div class="absolute w-px h-64 bg-white rotate-[30deg] -top-12 left-[15%]"></div>
-				<div class="absolute w-px h-96 bg-white rotate-[60deg] -bottom-24 left-[40%]"></div>
-				<div class="absolute w-px h-64 bg-white rotate-[-45deg] top-1/2 right-[10%]"></div>
-				<div class="absolute w-px h-48 bg-white rotate-[15deg] bottom-10 right-[30%]"></div>
-			</div>
-
-			<div class="md:hidden flex justify-start p-4">
-				<button id="admin-sidebar-close" class="text-white hover:text-gray-300">
-					<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+			<div class="relative md:hidden flex justify-start pt-4">
+				<button id="admin-sidebar-close" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
 					</svg>
 				</button>
 			</div>
-			<a href="{{ path('app_home') }}" class="p-4 my-2">
-				<img src="{{ asset('build/images/logo.svg') }}" alt="Logo" class="w-24 h-24">
+
+			<!-- Logo -->
+			<a href="{{ path('app_home') }}" class="relative flex items-center gap-3 px-2 pt-6 pb-8">
+				<span class="w-16 h-16 rounded-2xl bg-rose-500 flex items-center justify-center shadow-lg shadow-rose-500/30 shrink-0">
+					<img src="{{ asset('build/images/logo.svg') }}" alt="Logo" class="w-12 h-12">
+				</span>
+				<span>
+					<span class="block awal-display text-2xl font-bold leading-none">أوال فيمينا</span>
+					<span class="block text-xs text-white/50 mt-1.5">لوحة التحكم</span>
+				</span>
 			</a>
 
-			<ul class="space-y-1 flex-1 px-2">
-				<li>
-					<a href="{{ path('app_contenu_index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 {{ app.request.pathinfo starts with path('app_contenu_index') ? 'bg-white text-[#A81B60]' : 'text-white hover:bg-white hover:text-[#A81B60]' }}">
-						<svg width="24" height="25" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M20 19.2852V16.2852H7C5.34315 16.2852 4 17.6283 4 19.2852M8.8 22.2852H16.8C17.9201 22.2852 18.4802 22.2852 18.908 22.0672C19.2843 21.8754 19.5903 21.5695 19.782 21.1931C20 20.7653 20 20.2053 20 19.0852V5.48516C20 4.36505 20 3.805 19.782 3.37718C19.5903 3.00085 19.2843 2.69489 18.908 2.50314C18.4802 2.28516 17.9201 2.28516 16.8 2.28516H8.8C7.11984 2.28516 6.27976 2.28516 5.63803 2.61214C5.07354 2.89976 4.6146 3.3587 4.32698 3.92318C4 4.56492 4 5.405 4 7.08516V17.4852C4 19.1653 4 20.0054 4.32698 20.6471C4.6146 21.2116 5.07354 21.6706 5.63803 21.9582C6.27976 22.2852 7.11984 22.2852 8.8 22.2852Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
-
-						العدد
-					</a>
-				</li>
-
-				<li>
-					<a href="{{ path('app_admin_contenu_numero_index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 {{ app.request.pathinfo starts with path('app_admin_contenu_numero_index') ? 'bg-white text-[#A81B60]' : 'text-white hover:bg-white hover:text-[#A81B60]' }}">
-						<svg width="24" height="25" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M20 19.2852V16.2852H7C5.34315 16.2852 4 17.6283 4 19.2852M8.8 22.2852H16.8C17.9201 22.2852 18.4802 22.2852 18.908 22.0672C19.2843 21.8754 19.5903 21.5695 19.782 21.1931C20 20.7653 20 20.2053 20 19.0852V5.48516C20 4.36505 20 3.805 19.782 3.37718C19.5903 3.00085 19.2843 2.69489 18.908 2.50314C18.4802 2.28516 17.9201 2.28516 16.8 2.28516H8.8C7.11984 2.28516 6.27976 2.28516 5.63803 2.61214C5.07354 2.89976 4.6146 3.3587 4.32698 3.92318C4 4.56492 4 5.405 4 7.08516V17.4852C4 19.1653 4 20.0054 4.32698 20.6471C4.6146 21.2116 5.07354 21.6706 5.63803 21.9582C6.27976 22.2852 7.11984 22.2852 8.8 22.2852Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
-
-						ملف العدد
-					</a>
-				</li>
-
-				<li>
-					<a href="{{ path('app_admin_contenu_discussion_index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 {{ app.request.pathinfo starts with path('app_admin_contenu_discussion_index') ? 'bg-white text-[#A81B60]' : 'text-white hover:bg-white hover:text-[#A81B60]' }}">
-						<svg width="24" height="25" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M20 19.2852V16.2852H7C5.34315 16.2852 4 17.6283 4 19.2852M8.8 22.2852H16.8C17.9201 22.2852 18.4802 22.2852 18.908 22.0672C19.2843 21.8754 19.5903 21.5695 19.782 21.1931C20 20.7653 20 20.2053 20 19.0852V5.48516C20 4.36505 20 3.805 19.782 3.37718C19.5903 3.00085 19.2843 2.69489 18.908 2.50314C18.4802 2.28516 17.9201 2.28516 16.8 2.28516H8.8C7.11984 2.28516 6.27976 2.28516 5.63803 2.61214C5.07354 2.89976 4.6146 3.3587 4.32698 3.92318C4 4.56492 4 5.405 4 7.08516V17.4852C4 19.1653 4 20.0054 4.32698 20.6471C4.6146 21.2116 5.07354 21.6706 5.63803 21.9582C6.27976 22.2852 7.11984 22.2852 8.8 22.2852Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
-
-						حوار العدد
-					</a>
-				</li>
-
-				<li>
-					<a href="{{ path('app_texte_index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 {{ app.request.pathinfo starts with path('app_texte_index') ? 'bg-white text-[#A81B60]' : 'text-white hover:bg-white hover:text-[#A81B60]' }}">
-						<svg width="24" height="25" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M20 19.2852V16.2852H7C5.34315 16.2852 4 17.6283 4 19.2852M8.8 22.2852H16.8C17.9201 22.2852 18.4802 22.2852 18.908 22.0672C19.2843 21.8754 19.5903 21.5695 19.782 21.1931C20 20.7653 20 20.2053 20 19.0852V5.48516C20 4.36505 20 3.805 19.782 3.37718C19.5903 3.00085 19.2843 2.69489 18.908 2.50314C18.4802 2.28516 17.9201 2.28516 16.8 2.28516H8.8C7.11984 2.28516 6.27976 2.28516 5.63803 2.61214C5.07354 2.89976 4.6146 3.3587 4.32698 3.92318C4 4.56492 4 5.405 4 7.08516V17.4852C4 19.1653 4 20.0054 4.32698 20.6471C4.6146 21.2116 5.07354 21.6706 5.63803 21.9582C6.27976 22.2852 7.11984 22.2852 8.8 22.2852Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
-
-						نصوص آوال فيمينا
-					</a>
-				</li>
-				<li>
-					<a href="{{ path('app_admin_podcast_index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 {{ app.request.pathinfo starts with '/admin/podcast' ? 'bg-white text-[#A81B60]' : 'text-white hover:bg-white hover:text-[#A81B60]' }}">
-						<svg width="24" height="25" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M12 2.28516a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0v-8a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-							<path d="M19 10.2852v1a7 7 0 0 1-14 0v-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-							<line x1="12" y1="19.2852" x2="12" y2="23.2852" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-							<line x1="8" y1="23.2852" x2="16" y2="23.2852" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-						</svg>
-						بودكاست
-					</a>
-				</li>
-
-				<li>
-					<a href="{{ path('app_admin_article_index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 {{ app.request.pathinfo starts with path('app_admin_article_index') ? 'bg-white text-[#A81B60]' : 'text-white hover:bg-white hover:text-[#A81B60]' }}">
-						<svg width="24" height="25" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M6 15.2852L8 17.2852L12.5 12.7852M8 8.28516V5.48516C8 4.36505 8 3.805 8.21799 3.37718C8.40973 3.00085 8.71569 2.69489 9.09202 2.50314C9.51984 2.28516 10.0799 2.28516 11.2 2.28516H18.8C19.9201 2.28516 20.4802 2.28516 20.908 2.50314C21.2843 2.69489 21.5903 3.00085 21.782 3.37718C22 3.805 22 4.36505 22 5.48516V13.0852C22 14.2053 22 14.7653 21.782 15.1931C21.5903 15.5695 21.2843 15.8754 20.908 16.0672C20.4802 16.2852 19.9201 16.2852 18.8 16.2852H16M5.2 22.2852H12.8C13.9201 22.2852 14.4802 22.2852 14.908 22.0672C15.2843 21.8754 15.5903 21.5695 15.782 21.1931C16 20.7653 16 20.2053 16 19.0852V11.4852C16 10.3651 16 9.805 15.782 9.37718C15.5903 9.00085 15.2843 8.69489 14.908 8.50314C14.4802 8.28516 13.9201 8.28516 12.8 8.28516H5.2C4.0799 8.28516 3.51984 8.28516 3.09202 8.50314C2.71569 8.69489 2.40973 9.00085 2.21799 9.37718C2 9.805 2 10.3651 2 11.4852V19.0852C2 20.2053 2 20.7653 2.21799 21.1931C2.40973 21.5695 2.71569 21.8754 3.09202 22.0672C3.51984 22.2852 4.07989 22.2852 5.2 22.2852Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
-
-						آراء آوال فيمينا
-					</a>
-				</li>
-
-
-				<li>
-					<a href="{{ path('app_author_index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 {{ app.request.pathinfo starts with path('app_author_index') ? 'bg-white text-[#A81B60]' : 'text-white hover:bg-white hover:text-[#A81B60]' }}">
-						<svg width="24" height="25" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M6 15.2852L8 17.2852L12.5 12.7852M8 8.28516V5.48516C8 4.36505 8 3.805 8.21799 3.37718C8.40973 3.00085 8.71569 2.69489 9.09202 2.50314C9.51984 2.28516 10.0799 2.28516 11.2 2.28516H18.8C19.9201 2.28516 20.4802 2.28516 20.908 2.50314C21.2843 2.69489 21.5903 3.00085 21.782 3.37718C22 3.805 22 4.36505 22 5.48516V13.0852C22 14.2053 22 14.7653 21.782 15.1931C21.5903 15.5695 21.2843 15.8754 20.908 16.0672C20.4802 16.2852 19.9201 16.2852 18.8 16.2852H16M5.2 22.2852H12.8C13.9201 22.2852 14.4802 22.2852 14.908 22.0672C15.2843 21.8754 15.5903 21.5695 15.782 21.1931C16 20.7653 16 20.2053 16 19.0852V11.4852C16 10.3651 16 9.805 15.782 9.37718C15.5903 9.00085 15.2843 8.69489 14.908 8.50314C14.4802 8.28516 13.9201 8.28516 12.8 8.28516H5.2C4.0799 8.28516 3.51984 8.28516 3.09202 8.50314C2.71569 8.69489 2.40973 9.00085 2.21799 9.37718C2 9.805 2 10.3651 2 11.4852V19.0852C2 20.2053 2 20.7653 2.21799 21.1931C2.40973 21.5695 2.71569 21.8754 3.09202 22.0672C3.51984 22.2852 4.07989 22.2852 5.2 22.2852Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
-
-						كتاب الرأي
-					</a>
-				</li>
-
-				<li>
-					<a href="{{ path('app_opinion_index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 {{ app.request.pathinfo starts with path('app_opinion_index') ? 'bg-white text-[#A81B60]' : 'text-white hover:bg-white hover:text-[#A81B60]' }}">
-						<svg width="24" height="25" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M6 15.2852L8 17.2852L12.5 12.7852M8 8.28516V5.48516C8 4.36505 8 3.805 8.21799 3.37718C8.40973 3.00085 8.71569 2.69489 9.09202 2.50314C9.51984 2.28516 10.0799 2.28516 11.2 2.28516H18.8C19.9201 2.28516 20.4802 2.28516 20.908 2.50314C21.2843 2.69489 21.5903 3.00085 21.782 3.37718C22 3.805 22 4.36505 22 5.48516V13.0852C22 14.2053 22 14.7653 21.782 15.1931C21.5903 15.5695 21.2843 15.8754 20.908 16.0672C20.4802 16.2852 19.9201 16.2852 18.8 16.2852H16M5.2 22.2852H12.8C13.9201 22.2852 14.4802 22.2852 14.908 22.0672C15.2843 21.8754 15.5903 21.5695 15.782 21.1931C16 20.7653 16 20.2053 16 19.0852V11.4852C16 10.3651 16 9.805 15.782 9.37718C15.5903 9.00085 15.2843 8.69489 14.908 8.50314C14.4802 8.28516 13.9201 8.28516 12.8 8.28516H5.2C4.0799 8.28516 3.51984 8.28516 3.09202 8.50314C2.71569 8.69489 2.40973 9.00085 2.21799 9.37718C2 9.805 2 10.3651 2 11.4852V19.0852C2 20.2053 2 20.7653 2.21799 21.1931C2.40973 21.5695 2.71569 21.8754 3.09202 22.0672C3.51984 22.2852 4.07989 22.2852 5.2 22.2852Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
-
-						رأينا
-					</a>
-				</li>
-
-				<li>
-					<a href="{{ path('app_admin_about_index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-200 {{ app.request.pathinfo starts with path('app_admin_about_index') ? 'bg-white text-[#A81B60]' : 'text-white hover:bg-white hover:text-[#A81B60]' }}">
-						<svg width="24" height="25" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M6 15.2852L8 17.2852L12.5 12.7852M8 8.28516V5.48516C8 4.36505 8 3.805 8.21799 3.37718C8.40973 3.00085 8.71569 2.69489 9.09202 2.50314C9.51984 2.28516 10.0799 2.28516 11.2 2.28516H18.8C19.9201 2.28516 20.4802 2.28516 20.908 2.50314C21.2843 2.69489 21.5903 3.00085 21.782 3.37718C22 3.805 22 4.36505 22 5.48516V13.0852C22 14.2053 22 14.7653 21.782 15.1931C21.5903 15.5695 21.2843 15.8754 20.908 16.0672C20.4802 16.2852 19.9201 16.2852 18.8 16.2852H16M5.2 22.2852H12.8C13.9201 22.2852 14.4802 22.2852 14.908 22.0672C15.2843 21.8754 15.5903 21.5695 15.782 21.1931C16 20.7653 16 20.2053 16 19.0852V11.4852C16 10.3651 16 9.805 15.782 9.37718C15.5903 9.00085 15.2843 8.69489 14.908 8.50314C14.4802 8.28516 13.9201 8.28516 12.8 8.28516H5.2C4.0799 8.28516 3.51984 8.28516 3.09202 8.50314C2.71569 8.69489 2.40973 9.00085 2.21799 9.37718C2 9.805 2 10.3651 2 11.4852V19.0852C2 20.2053 2 20.7653 2.21799 21.1931C2.40973 21.5695 2.71569 21.8754 3.09202 22.0672C3.51984 22.2852 4.07989 22.2852 5.2 22.2852Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
-
-						من نحن
-					</a>
-				</li>
-
-			</ul>
-		</nav>
-
-		<div class="py-4 mx-4 md:mt-0 border-t border-teal-500">
-			<div class="flex items-start px-4">
-				<a href="{{ path('app_admin_user_show',{'id':app.user.id}) }}">
-					<img src="{{ asset('build/images/icons/user.svg') }}" alt="Avatar" class="w-10 h-10 rounded-full">
-				</a>
-				<a href="{{ path('app_admin_user_show',{'id':app.user.id}) }}">
-					<div class="mr-3">
-						<p class="text-sm font-medium">{{ app.user }}</p>
-						<p class="text-xs text-teal-200">{{ app.user.email }}</p>
+			<!-- Navigation -->
+			<nav class="awal-admin-nav relative flex-1 space-y-7">
+				{% for g in menu %}
+					<div>
+						<p class="px-3 mb-2 text-[11px] font-semibold tracking-wider text-white/40">{{ g.groupe }}</p>
+						<ul class="space-y-1">
+							{% for item in g.items %}
+								{% set isActive = app.request.pathinfo starts with path(item.route) %}
+								<li>
+									<a href="{{ path(item.route) }}" {% if isActive %}aria-current="page"{% endif %} class="group flex items-center gap-3 px-3 py-2.5 rounded-xl transition duration-200 {{ isActive ? 'bg-white/10 text-white font-semibold' : 'text-white/70 hover:bg-white/5 hover:text-white' }}">
+										<span class="w-9 h-9 rounded-lg flex items-center justify-center transition {{ isActive ? 'bg-rose-500 text-white shadow-md shadow-rose-500/40' : 'bg-white/5 text-white/70 group-hover:bg-rose-500/80 group-hover:text-white' }}">
+											<svg class="w-5 h-5" viewbox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="{{ item.icon }}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+										</span>
+										{{ item.label }}
+									</a>
+								</li>
+							{% endfor %}
+						</ul>
 					</div>
-				</a>
-				<a href="{{ path('app_logout') }}" class="mr-auto text-white hover:text-red-500">
-					<svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M13.3333 14.1667L17.5 10M17.5 10L13.3333 5.83333M17.5 10H7.5M7.5 2.5H6.5C5.09987 2.5 4.3998 2.5 3.86502 2.77248C3.39462 3.01217 3.01217 3.39462 2.77248 3.86502C2.5 4.3998 2.5 5.09987 2.5 6.5V13.5C2.5 14.9001 2.5 15.6002 2.77248 16.135C3.01217 16.6054 3.39462 16.9878 3.86502 17.2275C4.3998 17.5 5.09987 17.5 6.5 17.5H7.5" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
-				</a>
+				{% endfor %}
+			</nav>
 
+			<!-- Utilisateur -->
+			<div class="relative my-6 rounded-2xl bg-white/5 ring-1 ring-white/10 p-3">
+				<div class="flex items-center gap-3">
+					<a href="{{ path('app_admin_user_show',{'id':app.user.id}) }}" class="shrink-0">
+						<span class="w-11 h-11 rounded-full bg-rose-500/20 ring-2 ring-rose-500/50 flex items-center justify-center overflow-hidden">
+							<img src="{{ asset('build/images/icons/user.svg') }}" alt="Avatar" class="w-11 h-11 rounded-full">
+						</span>
+					</a>
+					<a href="{{ path('app_admin_user_show',{'id':app.user.id}) }}" class="min-w-0 flex-1">
+						<p class="text-sm font-semibold truncate">{{ app.user }}</p>
+						<p class="text-xs text-white/50 truncate" dir="ltr">{{ app.user.email }}</p>
+					</a>
+					<a href="{{ path('app_logout') }}" class="w-9 h-9 rounded-full flex items-center justify-center text-white/70 hover:bg-rose-500 hover:text-white transition" title="تسجيل الخروج" aria-label="تسجيل الخروج">
+						<svg width="18" height="18" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M13.3333 14.1667L17.5 10M17.5 10L13.3333 5.83333M17.5 10H7.5M7.5 2.5H6.5C5.09987 2.5 4.3998 2.5 3.86502 2.77248C3.39462 3.01217 3.01217 3.39462 2.77248 3.86502C2.5 4.3998 2.5 5.09987 2.5 6.5V13.5C2.5 14.9001 2.5 15.6002 2.77248 16.135C3.01217 16.6054 3.39462 16.9878 3.86502 17.2275C4.3998 17.5 5.09987 17.5 6.5 17.5H7.5" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+					</a>
+				</div>
 			</div>
+		</div>
+
+		<div id="admin-sidebar-overlay" class="fixed inset-0 bg-[#2b1117]/80 backdrop-blur-sm z-30 md:hidden hidden"></div>
+
+		<div class="awal awal-admin-main flex-1 flex flex-col min-w-0 md:h-screen md:overflow-y-auto">
+			<!-- Barre haute -->
+			<header class="sticky top-0 z-20 bg-[#fff8f6]/85 backdrop-blur-md border-b border-rose-500/10">
+				<div class="flex items-center justify-between gap-4 px-4 md:px-8 h-16 pr-20 md:pr-8">
+					<div class="flex items-center gap-3 min-w-0">
+						<span class="hidden sm:inline-block w-2 h-2 rounded-full bg-rose-500"></span>
+						<p class="font-semibold text-[#2b1117] truncate">{{ block('title')|striptags|trim }}</p>
+					</div>
+					<a href="{{ path('home') }}" target="_blank" class="shrink-0 inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-rose-500/15 px-4 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-500 hover:text-white transition">
+						عرض الموقع
+						<svg class="w-4 h-4" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+					</a>
+				</div>
+			</header>
+
+			<main class="flex-1 px-2 md:px-8 py-8 md:py-10">
+				{% block content %}{% endblock %}
+				{% block javascripts %}{% endblock %}
+			</main>
 		</div>
 	</div>
 
-	<div id="admin-sidebar-overlay" class="fixed inset-0 bg-black/90 z-30 md:hidden hidden"></div>
-
-	<main class="flex-1 px-2 md:px-8 py-8 md:py-12 bg-gray-200 overflow-y-auto mr-0 mt-8 md:mt-0 md:mr-0">
-		{% block content %}{% endblock %}
-		{% block javascripts %}{% endblock %}
-
-	</main>
-
-</div>
-
-<script>
-	function initializeSidebar() {
+	<script>
+		function initializeSidebar() {
 const mobileMenuButton = document.getElementById('admin-mobile-menu-button');
 const sidebarCloseButton = document.getElementById('admin-sidebar-close');
 const sidebar = document.getElementById('admin-sidebar');
@@ -208,4 +293,5 @@ document.addEventListener('DOMContentLoaded', initializeSidebar);
 
 // Initialize on Turbo load (for SPA-like navigation)
 document.addEventListener('turbo:load', initializeSidebar);
-</script>{% endblock %}
+	</script>
+{% endblock %}

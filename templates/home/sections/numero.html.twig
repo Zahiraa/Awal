@@ -1,180 +1,132 @@
 <!-- Current Issue Section -->
-<section id="current" class="py-24 bg-white">
-	<div class="max-w-7xl mx-auto px-6">
-		<h2 class="text-5xl font-bold text-center mb-4">
-			<span class="pink-underline">العدد الحالي</span>
-		</h2>
-		<div
-			class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-16">
-			<!-- Images Column -->
-			<div class="space-y-8">
-				<a href="{{ path('app_opinion_show_front', {'id': opinion.id}) }}" class="text-right flex-1 block group">
-					<div class="rounded-3xl overflow-hidden shadow-custom-lg">
-						<img src="{{ asset('uploads/' ~ opinion.image.name) }}" alt="nawal" class="w-full h-[50vh] md:h-[70vh] object-cover object-top"/>
-					</div>
-				</a>
-			</div>
+<section id="current" class="scroll-mt-24 py-24 md:py-32 bg-white">
+	<div class="max-w-7xl mx-auto px-5 sm:px-8">
+		{% include 'components/_section_heading.html.twig' with {
+			'eyebrow': 'العدد الحالي',
+			'title': contenu ? contenu.title : 'العدد الحالي',
+			'subtitle': 'مقالات ونصوص وحوارات هذا الشهر، مختارة بعناية لقرّائنا'
+		} %}
 
-			<!-- Content List -->
-			<div class="space-y-4">
-				<div class="bg-[linear-gradient(135deg,#FFF1F2_0%,rgba(255,228,230,0.5)_100%)] border border-[#FECDD3] rounded-2xl p-6 flex items-center gap-4 justify-between">
-					<a href="{{ path('app_opinion_show_front', {'id': opinion.id}) }}" class="text-right flex-1 block group">
-						<h3 class="text-2xl font-bold mb-2 group-hover:text-rose-600 transition-colors">{{ opinion.title }}</h3>
-						<p class="text-gray-600">
-							{{ opinion.subTitle }}</p>
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+
+			<!-- Sommaire du numéro (l'opinion « رأينا » est dans le hero) -->
+			<div class="lg:col-span-12 w-full max-w-4xl mx-auto space-y-4">
+				{% set n = 0 %}
+
+				{# Emplacement réservé quand la rubrique n'a rien de publié ce mois-ci #}
+				{% macro placeholder(num, label, icon) %}
+					<div class="flex items-center gap-6 rounded-[1.75rem] border-2 border-dashed border-rose-500/25 bg-rose-50/40 p-6 md:p-8 awal-reveal" aria-label="{{ label }} — يُنشر قريبًا">
+						<span class="awal-display text-5xl font-bold text-rose-500/20">{{ '%02d'|format(num) }}</span>
+						<div class="flex-1 text-right">
+							<p class="text-sm text-rose-500/80 mb-2">{{ label }}</p>
+							<div class="flex items-center gap-3">
+								<span class="h-3 w-40 md:w-56 rounded-full bg-rose-500/10 animate-pulse"></span>
+								<span class="text-sm text-[#6f5a5f]">يُنشر قريبًا</span>
+							</div>
+						</div>
+						<span class="w-12 h-12 rounded-full border border-dashed border-rose-500/30 text-rose-500/40 flex items-center justify-center">
+							<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icon }}"/></svg>
+						</span>
+					</div>
+				{% endmacro %}
+				{% import _self as slot %}
+
+				{% if contenu %}
+					{% set n = n + 1 %}
+					<a href="{{ path('app_contenu_numero_list', {'id': contenu.id}) }}" class="group flex items-center gap-6 rounded-[1.75rem] bg-rose-500 text-white p-6 md:p-8 shadow-xl shadow-rose-500/20 hover:bg-rose-600 transition awal-reveal">
+						<span class="awal-display text-5xl font-bold text-white/40">{{ '%02d'|format(n) }}</span>
+						<div class="flex-1 text-right">
+							<p class="text-sm text-white/80 mb-1">ملف العدد</p>
+							<h3 class="awal-display text-2xl md:text-3xl font-bold">{{ contenu.title }}</h3>
+						</div>
+						<span class="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center group-hover:bg-white group-hover:text-rose-600 transition">
+							<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+						</span>
 					</a>
-					<div class="flex-shrink-0 w-10 h-10 flex items-center justify-center">
-						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-500 w-6 h-6">
-							<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
-							<path d="m15 5 4 4"/>
-						</svg>
-					</div>
-				</div>
+				{% else %}
+					{% set n = n + 1 %}
+					{{ slot.placeholder(n, 'ملف العدد', 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253') }}
+				{% endif %}
+
 				{% if contenuDiscussion is defined and contenuDiscussion is not empty %}
-					<div class="bg-[linear-gradient(135deg,#F9FAFB_0%,#FFFFFF_100%)] border border-[#E5E7EB] p-6 rounded-2xl flex items-center gap-4 justify-between border-gray-100">
-						<a href="{{ path('app_contenu_discussion_show', {'id': contenuDiscussion.id}) }}" class="text-right flex-1 text-rose-600 block group">
-							<div class="text-right flex-1">
-								<h3 class="text-2xl font-bold mb-2 group-hover:text-rose-600 transition-colors">{{ contenuDiscussion.title }}</h3>
-								<p class="text-gray-600">
-									{{ contenuDiscussion.subTitle }}
-								</p>
-							</div>
-						</a>
-						<div class="flex-shrink-0 w-10 h-10 flex items-center justify-center">
-							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-500 w-6 h-6">
-								<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-							</svg>
+					{% set n = n + 1 %}
+					<a href="{{ path('app_contenu_discussion_show', {'id': contenuDiscussion.id}) }}" class="group awal-card flex items-center gap-6 p-6 md:p-8 awal-reveal">
+						<span class="awal-display text-5xl font-bold text-rose-500/30 group-hover:text-rose-500 transition">{{ '%02d'|format(n) }}</span>
+						<div class="flex-1 text-right">
+							<p class="text-sm text-rose-500 mb-1">حوار العدد</p>
+							<h3 class="awal-display text-2xl font-bold text-[#2b1117]">{{ contenuDiscussion.title }}</h3>
+							<p class="text-[#6f5a5f] mt-1 line-clamp-1">{{ contenuDiscussion.subTitle }}</p>
 						</div>
-					</div>
+						<span class="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center group-hover:bg-rose-500 group-hover:text-white transition">
+							<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+						</span>
+					</a>
+				{% else %}
+					{% set n = n + 1 %}
+					{{ slot.placeholder(n, 'حوار العدد', 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z') }}
 				{% endif %}
 
-				{% if contenu is defined and contenu is not empty %}
-					<div class="bg-[linear-gradient(135deg,#FFF1F2_0%,rgba(255,228,230,0.5)_100%)] border border-[#FECDD3] rounded-2xl p-6 flex items-center gap-4 justify-between">
-						<a href="{{ path('app_contenu_numero_list', {'id': contenu.id}) }}" class="text-right flex-1 block group">
-							<div class="text-right flex-1">
-								<h3 class="text-2xl font-bold mb-2 group-hover:text-rose-600 transition-colors">ملف العدد</h3>
-								<p class="text-gray-600">
-									{{ contenu.title }}
-								</p>
-							</div>
-						</a>
-						<div class="flex-shrink-0 w-10 h-10 flex items-center justify-center">
-							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-500 w-6 h-6">
-								<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
-								<polyline points="14 2 14 8 20 8"></polyline>
-							</svg>
-						</div>
-					</div>
-				{% endif %}
-				{% if textes is defined and textes is not empty %}
-					<div
-						class="relative py-8 my-8">
-						<!-- Ligne -->
-						<div class="absolute inset-0 flex items-center">
-							<div class="w-full border-t border-rose-200"></div>
-						</div>
+				<div class="pt-8 pb-2 flex items-center gap-4 awal-reveal">
+					<h3 class="awal-display text-2xl font-bold text-[#2b1117] whitespace-nowrap">نصوص أوال فيمينا</h3>
+					<span class="h-px flex-1 bg-rose-500/20"></span>
+				</div>
 
-						<!-- Titre -->
-						<div class="relative flex justify-center">
-							<div class="bg-white px-8" dir="rtl">
-
-
-								<h3 class="mt-2 text-2xl font-bold text-rose-600">
-									نصوص أوال فيمينا
-								</h3>
-
-								<p class="mt-2 max-w-xl text-gray-500 text-base">
-									نترككم الآن مع مختارات من النصوص الأدبية والإبداعية التي يضمها هذا العدد.
-								</p>
-							</div>
-						</div>
-
-					</div>
+				{% if textes is empty and audios is empty %}
+					{{ slot.placeholder(n + 1, 'نصوص العدد', 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z') }}
 				{% endif %}
 
 				{% for text in textes %}
-					<a href="{{ path('app_texte_show_front', {'id': text.id}) }}" class="group">
-						<div class="mt-4 border rounded-2xl p-6 flex items-center gap-4 justify-between shadow-custom hover:opacity-90 transition-all
-																																																																																																																																																																																																																																																																																																																																																																																																																																															 {{ loop.index is not even ?
-																																																																																																																																																																																																																																																																																																																																																																																																																																																'bg-[linear-gradient(135deg,#FFF1F2_0%,rgba(255,228,230,0.5)_100%)] border-[#FECDD3]':
-																																																																																																																																																																																																																																																																																																																																																																																																																																																'bg-[linear-gradient(135deg,#F9FAFB_0%,#FFFFFF_100%)] border-[#E5E7EB]'
-																																																																																																																																																																																																																																																																																																																																																																																																																																															 }}">
-							<div class="text-right flex-1">
-								<h3 class="text-2xl font-bold mb-2 group-hover:text-rose-600 transition-colors">{{ text.title }}</h3>
-								<p class="text-gray-600">
-									{{ text.subTitle }}
-								</p>
-							</div>
-
+					<a href="{{ path('app_texte_show_front', {'id': text.id}) }}" class="group awal-card flex items-center gap-6 p-6 awal-reveal">
+						<span class="awal-display text-4xl font-bold text-rose-500/30 group-hover:text-rose-500 transition">{{ '%02d'|format(n + loop.index) }}</span>
+						<div class="flex-1 text-right">
+							<h3 class="awal-display text-xl md:text-2xl font-bold text-[#2b1117] group-hover:text-rose-600 transition">{{ text.title }}</h3>
+							<p class="text-[#6f5a5f] mt-1 line-clamp-1">{{ text.subTitle }}</p>
 						</div>
+						<svg class="w-5 h-5 text-rose-500 opacity-0 group-hover:opacity-100 transition" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
 					</a>
 				{% endfor %}
 
-				<div class="bg-[linear-gradient(135deg,#FFF1F2_0%,rgba(255,228,230,0.5)_100%)] border border-[#FECDD3] rounded-2xl p-6 flex items-center gap-4 justify-between">
-					<a href="{{ path('app_author_list_contributors') }}" class="text-right flex-1 block group">
-						<div class="text-right flex-1">
-							<h3 class="text-2xl font-bold mb-2 group-hover:text-rose-600 transition-colors">كتّاب العدد</h3>
-							<p class="text-gray-600">أقلام مبدعة من مختلف أنحاء العالم</p>
-						</div>
-					</a>
-					<div class="flex-shrink-0 w-10 h-10 flex items-center justify-center">
-						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-500 w-6 h-6">
-							<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
-							<polyline points="14 2 14 8 20 8"></polyline>
-						</svg>
-					</div>
-
-				</div>
-
-				<!-- podcats -->
-				<div class="bg-[linear-gradient(135deg,#F9FAFB_0%,#FFFFFF_100%)] border border-[#E5E7EB] rounded-2xl p-6 flex items-center gap-4 justify-between">
-					<a href="{{ path('app_podcast_index') }}" class="text-right flex-1 block group">
-
-						<div class="text-right flex-1">
-							<h3 class="text-2xl font-bold mb-2 text-rose-600">
-								بودكاست بأصواتهن</h3>
-							<p class="text-gray-600">استمع إلى أحدث الحلقات الصوتية</p>
-						</div>
+				<!-- كتّاب العدد + بودكاست بأصواتهن -->
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+					<a href="{{ path('app_author_list_contributors') }}" class="group relative overflow-hidden rounded-[1.75rem] p-6 md:p-7 bg-[linear-gradient(135deg,#FFF1F2_0%,#FFE4E6_100%)] ring-1 ring-rose-500/15 hover:ring-rose-500/40 hover:-translate-y-1 transition duration-300 awal-reveal">
+						<span class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-rose-500/10 group-hover:scale-125 transition duration-500"></span>
+						<span class="relative w-12 h-12 rounded-2xl bg-white text-rose-500 flex items-center justify-center shadow-sm mb-5 group-hover:bg-rose-500 group-hover:text-white transition">
+							<svg class="w-6 h-6" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+						</span>
+						<h3 class="relative awal-display text-2xl font-bold text-[#2b1117] group-hover:text-rose-600 transition">كتّاب العدد</h3>
+						<p class="relative text-[#6f5a5f] mt-1">أقلام مبدعة من مختلف أنحاء العالم</p>
 					</a>
 
-					<div class="flex-shrink-0 w-10 h-10 flex items-center justify-center">
-						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-500 w-6 h-6">
-							<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-							<path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
-							<line x1="12" y1="19" x2="12" y2="23"></line>
-							<line x1="8" y1="23" x2="16" y2="23"></line>
-						</svg>
-					</div>
+					<a href="{{ path('app_podcast_index') }}" class="group relative overflow-hidden rounded-[1.75rem] p-6 md:p-7 bg-[#2b1117] text-white hover:-translate-y-1 transition duration-300 awal-reveal">
+						<span class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-rose-500/25 group-hover:scale-125 transition duration-500"></span>
+						<span class="relative w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center mb-5">
+							<svg class="w-6 h-6" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+						</span>
+						<h3 class="relative awal-display text-2xl font-bold">بودكاست بأصواتهن</h3>
+						<p class="relative text-white/70 mt-1">استمع إلى أحدث الحلقات الصوتية</p>
+						<span class="relative mt-4 flex items-end gap-1 h-5" aria-hidden="true">
+							<i class="awal-wave"></i><i class="awal-wave"></i><i class="awal-wave"></i><i class="awal-wave"></i><i class="awal-wave"></i>
+						</span>
+					</a>
 				</div>
-
-				<!-- podcats -->
 
 				{% for audio in audios %}
-					<a href="{{ path('app_texte_show_front', {'id': audio.id}) }}" class="group">
-						<div class="mt-8 border rounded-2xl p-6 flex items-center gap-4 justify-between shadow-custom hover:opacity-90 transition-all
-																																																																																																																																																																																																																																																																																																																																																																																																																																'bg-[linear-gradient(135deg,#FFF1F2_0%,rgba(255,228,230,0.5)_100%)] border-[#FECDD3]':
-																																																																																																																																																																																																																																																																																																																																																																																																																															'bg-[linear-gradient(135deg,#F9FAFB_0%,#FFFFFF_100%)] border-[#E5E7EB]'
-																																																																																																																																																																																																																																																																																																																																																																																																																														 }}">
-							<div class="text-right flex-1">
-								<div class="flex items-center justify-end gap-2 mb-2">
-									<h3 class="text-2xl font-bold group-hover:text-rose-600 transition-colors">{{ audio.title }}</h3>
-								</div>
-								<p class="text-gray-600">
-									{{ audio.subTitle }}
-								</p>
-							</div>
-							<div class="flex-shrink-0 w-10 h-10 flex items-center justify-center">
-								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-500 w-6 h-6">
-									<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-									<path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
-									<line x1="12" y1="19" x2="12" y2="23"></line>
-									<line x1="8" y1="23" x2="16" y2="23"></line>
-								</svg>
-							</div>
+					<a href="{{ path('app_texte_show_front', {'id': audio.id}) }}" class="group awal-card flex items-center gap-6 p-6 awal-reveal">
+						<span class="awal-display text-4xl font-bold text-rose-500/30 group-hover:text-rose-500 transition">{{ '%02d'|format(n + textes|length + loop.index) }}</span>
+						<div class="flex-1 text-right">
+							<h3 class="awal-display text-xl md:text-2xl font-bold text-[#2b1117] group-hover:text-rose-600 transition">{{ audio.title }}</h3>
+							<p class="text-[#6f5a5f] mt-1 line-clamp-1">{{ audio.subTitle }}</p>
 						</div>
+						<span class="w-11 h-11 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center group-hover:bg-rose-500 group-hover:text-white transition" title="تسجيل صوتي">
+							<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+								<path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+								<line x1="12" y1="19" x2="12" y2="23"></line>
+							</svg>
+						</span>
 					</a>
 				{% endfor %}
-
 			</div>
 		</div>
-	</section>
+	</div>
+</section>

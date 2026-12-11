@@ -67,9 +67,23 @@ class ContenuRepository extends ServiceEntityRepository
 
         $qb->setParameter('start', $startOfPrevMonth)
            ->setParameter('end', $endOfPrevMonth);
-        
+
         return $qb->getQuery()->getOneOrNullResult();
     }
+    public function findAllArchive(): array
+    {
+        $startOfMonth = (new \DateTime())->modify('first day of this month')->setTime(0, 0, 0);
+
+        return $this->createQueryBuilder('c')
+            ->andWhere('c.statut = :status')
+            ->andWhere('c.createdAt < :startOfMonth')
+            ->setParameter('status', Contenu::STATUT_PUBLISHED)
+            ->setParameter('startOfMonth', $startOfMonth)
+            ->orderBy('c.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
     public function findContentArchive(?Contenu $excludeContent = null): array
     {
         $qb = $this->createQueryBuilder('c')
@@ -86,19 +100,5 @@ class ContenuRepository extends ServiceEntityRepository
         }
 
         return $qb->getQuery()->getResult();
-    }
-    public function findAllArchive(): array
-    {
-        $now = new \DateTime();
-        $startOfMonth = (clone $now)->modify('first day of this month')->setTime(0, 0, 0);
-
-        return $this->createQueryBuilder('c')
-            ->andWhere('c.statut = :status')
-            ->andWhere('c.createdAt < :startOfMonth')
-            ->setParameter('status', Contenu::STATUT_PUBLISHED)
-            ->setParameter('startOfMonth', $startOfMonth)
-            ->orderBy('c.createdAt', 'DESC')
-            ->getQuery()
-            ->getResult();
     }
 }

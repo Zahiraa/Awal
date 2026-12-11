@@ -10,6 +10,15 @@
 
 	{% include 'home/sections/authors.html.twig' with { 'authors': authors } %}
 
+	{% include 'home/sections/archive.html.twig' with { 'contenuArchive': contenuArchive } %}
+
+
+	{% include 'home/sections/about.html.twig' %}
+
+
+	{% include 'home/sections/editorial.html.twig' %}
+
+
 	<script>
 		// Smooth scroll for navigation
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -20,14 +29,6 @@ if (target) {
 target.scrollIntoView({behavior: "smooth", block: "start"});
 }
 });
-});
-
-// Character counter for textarea
-const textarea = document.querySelector("textarea");
-const charCount = textarea.nextElementSibling.querySelector("span:last-child");
-
-textarea.addEventListener("input", function () {
-charCount.textContent = this.value.length;
 });
 	</script>
 

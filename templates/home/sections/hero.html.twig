@@ -1,32 +1,134 @@
-<!-- Hero Section -->
-<section class="hero-bg relative min-h-screen flex items-center justify-center text-white">
-	<div class="decorative-curve">
-		<svg class="w-full h-full" viewbox="0 0 1920 1080" preserveaspectratio="none">
-			<path class="curve-path" d="M 0,800 Q 480,600 960,700 T 1920,600"/>
-			<path class="curve-path" d="M 0,200 Q 480,350 960,250 T 1920,400"/>
-			<path class="curve-path" d="M 1920,100 Q 1440,250 960,150 T 0,300" opacity="0.3"/>
-		</svg>
-	</div>
-	<div class="dots-pattern"></div>
-	<div class="dots-pattern-2"></div>
+{# Hero de la page d'accueil.
+   Utilise le contexte de home/index : opinion (image de couverture) et contenu (numéro du mois). #}
+{% set heroImage = asset('build/images/home/awal-about.jpg') %}
+{% set hasIssue = contenu is defined and contenu %}
 
-	<div class="relative z-10 text-center px-4">
-		<img src="{{ asset('build/images/logo.svg') }}" alt="Awal Femina" class="h-36 md:h-60 w-auto object-contain mx-auto">
-		<p class="text-2xl mb-4 text-gray-200">مجلة نسائية ثقافية شهرية</p>
-		<p class="text-lg text-gray-300 max-w-3xl mx-auto mb-10">
-			منصة ثقافية تعنى بالإبداع النسائي وتسليط الضوء على قضايا المرأة
-			المعاصرة من منظور<br/>فكري وأدبي عميق
-		</p>
+<section class="awal-hero">
+	<!-- Anneaux décoratifs -->
+	<div class="awal-hero-ring w-[46rem] h-[46rem] -top-72 -left-60 hidden lg:block"></div>
+	<div class="awal-hero-ring w-[30rem] h-[30rem] -bottom-56 right-[30%] hidden lg:block"></div>
 
-		<div class="flex gap-4 justify-center">
-			<a href="{{ path('archive') }}" class="bg-white text-rose-500 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition inline-block">
-				تصفح الأرشيف
-			</a>
-			<a href="#current" class="bg-rose-500 text-white px-8 py-3 rounded-full font-bold hover:bg-rose-600 transition inline-block">
-				اقرأ العدد الحالي
-			</a>
+	<div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-20 md:pt-16 lg:pt-20 lg:pb-28">
+		<div class="grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+
+			<!-- Texte -->
+			<div class="lg:col-span-6 text-right awal-reveal">
+				<span class="awal-eyebrow">مجلة نسائية ثقافية شهرية</span>
+
+				<h1 class="awal-display awal-hero-title font-bold text-[#2b1117] mt-8">
+					أوال
+					<span class="relative inline-block text-rose-500">
+						فيمينا
+						<svg class="absolute -bottom-3 right-0 w-full h-5 text-rose-500/40" viewbox="0 0 300 20" preserveaspectratio="none" fill="none" aria-hidden="true">
+							<path d="M2 14 C 80 2, 220 2, 298 12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+						</svg>
+					</span>
+				</h1>
+
+				<p class="mt-10 text-lg md:text-xl leading-loose text-[#6f5a5f] max-w-xl">
+					منصة ثقافية تعنى بالإبداع النسائي، وتسلّط الضوء على قضايا المرأة المعاصرة من منظور فكري وأدبي عميق.
+				</p>
+
+				<div class="mt-10 flex flex-wrap gap-4">
+					<a href="#current" class="awal-btn">
+						اقرأ العدد الحالي
+						<svg class="awal-arrow w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+					</a>
+					<a href="{{ path('archive') }}" class="awal-btn-ghost">تصفح الأرشيف</a>
+				</div>
+
+				<!-- Repères -->
+				<div class="mt-14 grid grid-cols-3 gap-6 max-w-lg border-t border-rose-500/15 pt-8">
+					<div>
+						<p class="awal-display text-3xl md:text-4xl font-bold text-rose-500">أدب</p>
+						<p class="text-sm text-[#6f5a5f] mt-1">نصوص وإبداعات</p>
+					</div>
+					<div>
+						<p class="awal-display text-3xl md:text-4xl font-bold text-rose-500">فكر</p>
+						<p class="text-sm text-[#6f5a5f] mt-1">آراء ومقالات</p>
+					</div>
+					<div>
+						<p class="awal-display text-3xl md:text-4xl font-bold text-rose-500">حوار</p>
+						<p class="text-sm text-[#6f5a5f] mt-1">لقاءات ونقاشات</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Composition d'images -->
+			<div class="lg:col-span-6 relative awal-reveal">
+				<div class="relative mx-auto w-full max-w-[34rem] aspect-[5/6]">
+					<!-- Image principale en arche (lien vers l'article d'opinion) -->
+					{% set hasOpinion = opinion is defined and opinion %}
+					<div class="absolute inset-y-0 left-0 w-[78%]">
+						<!-- Halo + arche décalée derrière l'image -->
+						<span class="absolute -inset-6 rounded-full bg-rose-500/20 blur-3xl" aria-hidden="true"></span>
+						<span class="absolute inset-0 translate-x-4 translate-y-4 awal-arch border-2 border-rose-500/30" aria-hidden="true"></span>
+
+						<{{ hasOpinion ? 'a' : 'div' }} {% if hasOpinion %}href="{{ path('app_opinion_show_front', {'id': opinion.id}) }}" aria-label="{{ opinion.title }}"{% endif %} class="group absolute inset-0 block awal-arch awal-img-zoom ring-8 ring-white/70 shadow-2xl shadow-rose-900/25 bg-rose-100">
+							<img src="{{ heroImage }}" alt="{{ hasOpinion ? opinion.title : 'أوال فيمينا' }}" class="w-full h-full object-cover object-top">
+							<div class="absolute inset-0 bg-gradient-to-t from-[#2b1117]/85 via-[#2b1117]/10 to-transparent opacity-80 group-hover:opacity-100 transition duration-500"></div>
+
+							{% if hasOpinion %}
+								<div class="absolute bottom-0 inset-x-0 p-6 md:p-8 pr-[32%] md:pr-[32%] text-right text-white">
+									<span class="awal-eyebrow awal-eyebrow--light">رأينا</span>
+									<p class="awal-display text-2xl md:text-3xl font-bold mt-4 leading-snug line-clamp-2">{{ opinion.title }}</p>
+									<span class="mt-4 inline-flex items-center gap-2 font-semibold text-sm opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition duration-500">
+										اقرأ المقال
+										<svg class="w-4 h-4 group-hover:-translate-x-1 transition" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+									</span>
+								</div>
+							{% endif %}
+						</{{ hasOpinion ? 'a' : 'div' }}>
+					</div>
+
+					<!-- Image secondaire -->
+					<div class="absolute bottom-6 right-0 w-[42%] aspect-[3/4] awal-arch-sm ring-8 ring-[#fff8f6] shadow-xl awal-float bg-rose-100">
+						<img src="{{ asset('build/images/home/awal.jpeg') }}" alt="مجلة أوال فيمينا" class="w-full h-full object-cover">
+					</div>
+
+					<!-- Badge circulaire tournant -->
+					<div class="absolute top-6 right-2 w-32 h-32 md:w-36 md:h-36 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-xl shadow-rose-500/30">
+						<svg class="awal-spin absolute inset-0 w-full h-full" viewbox="0 0 200 200" aria-hidden="true">
+							<defs>
+								<path id="awal-circle" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/>
+							</defs>
+							<text fill="currentColor" font-size="19" font-family="Amiri, serif" letter-spacing="1">
+								<textPath href="#awal-circle">أوال فيمينا • الإبداع النسائي • أوال فيمينا • الإبداع النسائي •</textPath>
+							</text>
+						</svg>
+						<svg class="w-9 h-9" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/>
+						</svg>
+					</div>
+
+					<!-- Carte flottante : numéro du mois -->
+					{% if hasIssue %}
+						<a href="#current" class="absolute -bottom-6 left-4 md:-left-6 bg-white rounded-2xl shadow-xl ring-1 ring-rose-500/10 px-5 py-4 flex items-center gap-4 awal-float awal-float-delay hover:ring-rose-500/40 transition">
+							<span class="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center">
+								<svg class="w-6 h-6" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+							</span>
+							<span class="text-right">
+								<span class="block text-xs text-[#6f5a5f]">ملف العدد</span>
+								<span class="block font-bold text-[#2b1117] max-w-[12rem] truncate">{{ contenu.title }}</span>
+							</span>
+						</a>
+					{% endif %}
+				</div>
+			</div>
 		</div>
 	</div>
 
-	
+	<!-- Bandeau défilant -->
+	<div class="relative bg-rose-500 text-white py-5 awal-marquee" aria-hidden="true">
+		<div class="awal-marquee-track awal-display text-2xl md:text-3xl">
+			{% for i in 1..2 %}
+				{% for word in ['الأدب', 'الفن', 'الفكر', 'الحوار', 'الإبداع النسائي', 'الثقافة', 'قضايا المرأة'] %}
+					<span class="inline-flex items-center gap-12">
+						{{ word }}
+						<svg class="w-4 h-4 text-white/70" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
+					</span>
+				{% endfor %}
+			{% endfor %}
+		</div>
+	</div>
 </section>

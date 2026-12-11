@@ -1,41 +1,120 @@
 {% extends 'public.html.twig' %}
 
 {% block title %}
-	الكتاب - أوال فيمينا
+	آراء - أوال فيمينا
 {% endblock %}
 
 {% block page_content %}
-	<div id="writers" dir="rtl" class="py-8">
-		<h2 class="text-5xl font-bold text-center mb-4">
-			<span class="pink-underline">آراء</span>
-		</h2>
-		<p class="text-center text-gray-600 text-xl mb-16">
-			أصوات مبدعة من مختلف أنحاء العالم
-		</p>
+	<!-- En-tête -->
+	<section class="awal-page-hero awal-reveal">
+		<span class="awal-hero-ring awal-spin w-[26rem] h-[26rem] -top-48 -left-40 border-dashed"></span>
+		<span class="awal-hero-ring w-72 h-72 -bottom-40 -right-24"></span>
 
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-			{% for author in authors %}
-				<a href="{{ path('article_author', {'id': author.id}) }}">
-					<div class="bg-white rounded-2xl p-8 shadow-custom hover:shadow-custom-lg transition text-center border border-[#FFE4E6]">
-						<div class="bg-gradient-to-br from-rose-400 to-rose-600 w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center overflow-hidden">
-							{% if author.image %}
-								<img src="{{ asset('uploads/' ~ author.image.name) }}" alt="{{ author.name }}" class="w-full h-full object-cover"/>
-							{% else %}
-								<img src="{{ asset('build/images/home/author.svg') }}" alt="{{ author.name }}" class="w-full h-full object-cover"/>
-							{% endif %}
-						</div>
-						<h3 class="text-2xl font-bold mb-2">{{ author.name }}</h3>
-						<p class="text-gray-600 mb-4">{{ author.nameFr }}</p>
-						<div class="bg-rose-50 text-rose-500 px-4 py-2 rounded-full inline-flex items-center gap-2 mb-6">
-							<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
-								<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-							</svg>
-							<span>{{ author.country }}</span>
-						</div>
-						<hr class="border-rose-200"/>
-					</div>
-				</a>
-			{% endfor %}
+		<div class="relative">
+			<a href="{{ path('home') }}#writers" class="inline-flex items-center gap-2 text-sm text-[#6f5a5f] hover:text-rose-600 transition mb-8">
+				<svg class="w-4 h-4 rotate-180" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+				العودة إلى الرئيسية
+			</a>
+			<div><span class="awal-eyebrow">كاتبات وشاعرات</span></div>
+			<h1 class="awal-display text-5xl md:text-7xl font-bold text-[#2b1117] mt-6">آراء</h1>
+			<p class="mt-6 text-lg md:text-2xl text-[#6f5a5f] max-w-2xl mx-auto leading-relaxed">
+				أصوات مبدعة من مختلف أنحاء العالم
+			</p>
+
+			{% if authors is not empty %}
+				<!-- Recherche -->
+				<div class="mt-10 max-w-xl mx-auto relative">
+					<svg class="absolute right-5 top-1/2 -translate-y-1/2 w-5 h-5 text-rose-500 pointer-events-none" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+					<input id="awal-author-search" type="search" placeholder="ابحث باسم الكاتبة أو البلد..." class="awal-input !bg-white !rounded-full !pr-14 !py-4 shadow-lg shadow-rose-900/5" autocomplete="off" aria-label="بحث"/>
+				</div>
+				{% import 'components/_ar_count.html.twig' as ar %}
+				<p id="awal-author-count" class="mt-5 text-[#6f5a5f]" dir="rtl" data-forms="{{ ar.forms('authors') }}">
+					{{ ar.count('authors', authors|length, 'awal-display text-2xl font-bold text-rose-500') }}
+				</p>
+			{% endif %}
 		</div>
+	</section>
+
+	<div class="mt-14 md:mt-20 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16">
+		{% for author in authors %}
+			<a href="{{ path('article_author', {'id': author.id}) }}" class="awal-author group block text-center awal-reveal" style="--d: {{ loop.index0 % 4 }}" data-search="{{ (author.name ~ ' ' ~ author.nameFr ~ ' ' ~ author.country)|lower }}">
+				<div class="relative mx-auto w-full max-w-[16rem] aspect-[4/5]">
+					<!-- Arche décalée derrière -->
+					<span class="absolute inset-0 awal-arch border-2 border-rose-500/25 translate-x-2 translate-y-2 group-hover:translate-x-3 group-hover:translate-y-3 transition duration-500" aria-hidden="true"></span>
+					<div class="relative h-full awal-arch awal-img-zoom bg-gradient-to-b from-rose-100 to-rose-200 shadow-xl shadow-rose-900/5">
+						{% if author.image %}
+							<img src="{{ asset('uploads/' ~ author.image.name) }}" alt="{{ author.name }}" class="w-full h-full object-cover" loading="lazy"/>
+						{% else %}
+							<img src="{{ asset('build/images/home/author.svg') }}" alt="{{ author.name }}" class="w-full h-full object-contain p-10 opacity-80"/>
+						{% endif %}
+						<div class="absolute inset-0 bg-gradient-to-t from-[#2b1117]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+						<span class="absolute bottom-5 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white text-rose-600 px-4 py-1.5 text-sm font-semibold shadow-lg opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition duration-500">
+							اقرأ مقالاتها
+							<svg class="w-4 h-4" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+						</span>
+					</div>
+				</div>
+
+				<h2 class="awal-display text-xl md:text-2xl font-bold text-[#2b1117] mt-6 group-hover:text-rose-600 transition">{{ author.name }}</h2>
+				{% if author.nameFr %}
+					<p class="text-sm text-[#6f5a5f] mt-1" dir="auto">{{ author.nameFr }}</p>
+				{% endif %}
+				{% if author.country %}
+					<span class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-rose-50 text-rose-600 px-3 py-1 text-xs font-semibold">
+						<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+						{{ author.country }}
+					</span>
+				{% endif %}
+			</a>
+		{% else %}
+			<p class="col-span-full text-center text-xl text-[#6f5a5f] py-10">سيتم إضافة الكاتبات قريبًا...</p>
+		{% endfor %}
 	</div>
+
+	<!-- Aucun résultat de recherche -->
+	<div id="awal-author-empty" class="hidden mt-6 text-center py-10">
+		<div class="mx-auto w-20 h-20 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center awal-float">
+			<svg class="w-9 h-9" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+		</div>
+		<p class="mt-6 text-xl text-[#6f5a5f]">لا توجد نتائج مطابقة.</p>
+	</div>
+
+	<script>
+		(function () {
+const input = document.getElementById('awal-author-search');
+if (! input) {
+return;
+}
+const cards = document.querySelectorAll('.awal-author');
+const count = document.getElementById('awal-author-count');
+const empty = document.getElementById('awal-author-empty');
+const forms = JSON.parse(count.dataset.forms);
+const arPlural = new Intl.PluralRules('ar');
+
+input.addEventListener('input', () => {
+const q = input.value.trim().toLowerCase();
+let visible = 0;
+cards.forEach(card => {
+const match = ! q || card.dataset.search.includes(q);
+card.classList.toggle('hidden', ! match);
+if (match) {
+visible++;
+card.classList.add('is-visible');
+}
+});
+// Accord arabe via les catégories CLDR (zero, one, two, few, many, other)
+const text = forms[arPlural.select(visible)];
+const i = text.indexOf('{n}');
+if (i === -1) {
+count.replaceChildren(text); // zero, one, two : pas de chiffre
+} else {
+const num = document.createElement('span');
+num.className = 'awal-display text-2xl font-bold text-rose-500';
+num.textContent = String(visible); // chiffres occidentaux
+count.replaceChildren(text.slice(0, i), num, text.slice(i + 3));
+}
+empty.classList.toggle('hidden', visible > 0);
+});
+})();
+	</script>
 {% endblock %}

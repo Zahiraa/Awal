@@ -5,5 +5,26 @@
 {% endblock %}
 
 {% block page_content %}
-	{{ author.name }}
+	<div class="max-w-4xl mx-auto text-center">
+		<div class="mx-auto w-48 md:w-56 aspect-[4/5] awal-arch bg-gradient-to-b from-rose-100 to-rose-200 shadow-xl shadow-rose-900/10 awal-reveal">
+			{% if author.image %}
+				<img src="{{ asset('uploads/' ~ author.image.name) }}" alt="{{ author.name }}" class="w-full h-full object-cover"/>
+			{% else %}
+				<img src="{{ asset('build/images/home/author.svg') }}" alt="{{ author.name }}" class="w-full h-full object-contain p-10 opacity-80"/>
+			{% endif %}
+		</div>
+
+		{% include 'components/_article_header.html.twig' with {
+			'eyebrow': author.country,
+			'title': author.name,
+			'subtitle': author.nameFr
+		} %}
+
+		<div class="mt-10 awal-reveal">
+			<a href="{{ path('article_author', {'id': author.id}) }}" class="awal-btn">
+				اقرأ آخر المقالات
+				<svg class="awal-arrow w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+			</a>
+		</div>
+	</div>
 {% endblock %}

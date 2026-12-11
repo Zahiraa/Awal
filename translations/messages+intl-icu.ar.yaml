@@ -1,0 +1,31 @@
+# Compteurs du front, accordés selon les catégories de pluriel CLDR de l'arabe
+# (zero, one, two, few, many, other). Appel : 'cle'|trans({count: n, n: n}, 'messages', 'ar')
+# {n} reçoit le nombre sous forme de texte : chiffres occidentaux (0-9) garantis.
+counter:
+    archive: >-
+        {count, plural,
+            zero {لا توجد أعداد في الأرشيف}
+            one {عدد واحد في الأرشيف}
+            two {عددان في الأرشيف}
+            few {{n} أعداد في الأرشيف}
+            many {{n} عددًا في الأرشيف}
+            other {{n} عدد في الأرشيف}
+        }
+    articles: >-
+        {count, plural,
+            zero {لا توجد مقالات منشورة}
+            one {مقال منشور واحد}
+            two {مقالان منشوران}
+            few {{n} مقالات منشورة}
+            many {{n} مقالًا منشورًا}
+            other {{n} مقال منشور}
+        }
+    authors: >-
+        {count, plural,
+            zero {لا توجد كاتبات}
+            one {كاتبة واحدة}
+            two {كاتبتان}
+            few {{n} كاتبات}
+            many {{n} كاتبةً}
+            other {{n} كاتبة}
+        }

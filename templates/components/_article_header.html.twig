@@ -1,0 +1,32 @@
+{# En-tête commun des pages de lecture.
+   paramètres :
+    - eyebrow : catégorie affichée au-dessus du titre (optionnel)
+    - title : titre
+    - subtitle : sous-titre (optionnel)
+    - image : URL de l'image de couverture (optionnel)
+    - imagePosition : classe object-position (défaut object-top)
+#}
+<header class="text-center max-w-4xl mx-auto pt-4 md:pt-8 awal-reveal">
+	<a href="{{ path('home') }}" class="awal-link inline-flex items-center gap-2 text-sm text-[#6f5a5f] hover:text-rose-600 transition mb-8">
+		<svg class="w-4 h-4 rotate-180" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+		العودة إلى الرئيسية
+	</a>
+	{% if eyebrow is defined and eyebrow %}
+		<div><span class="awal-eyebrow">{{ eyebrow }}</span></div>
+	{% endif %}
+	<h1 class="awal-display text-4xl md:text-6xl font-bold text-[#2b1117] mt-6 leading-tight">{{ title }}</h1>
+	{% if subtitle is defined and subtitle %}
+		<p class="mt-6 text-lg md:text-2xl text-[#6f5a5f] leading-relaxed">{{ subtitle }}</p>
+	{% endif %}
+	<div class="mt-8 flex items-center justify-center gap-3 text-rose-500" aria-hidden="true">
+		<span class="h-px w-12 bg-rose-500/40"></span>
+		<svg class="w-4 h-4" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
+		<span class="h-px w-12 bg-rose-500/40"></span>
+	</div>
+</header>
+
+{% if image is defined and image %}
+	<div class="mt-12 md:mt-16 rounded-[2.5rem] overflow-hidden shadow-2xl shadow-rose-900/10 bg-rose-100 awal-img-zoom awal-reveal">
+		<img src="{{ image }}" alt="{{ title }}" class="w-full max-h-[80vh] object-cover {{ imagePosition|default('object-top') }}"/>
+	</div>
+{% endif %}
