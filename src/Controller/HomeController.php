@@ -36,9 +36,11 @@ class HomeController extends DefaultController
     public function home(ArticleRepository $articleRepository, ContenuRepository $contenuRepository, ContenuDiscussionRepository $contenuDiscussionRepository, TexteRepository $texteRepository, OpinionRepository $opinionRepository, AboutRepository $aboutRepository, AuthorRepository $authorRepository): Response
     {
         $contenu = $contenuRepository->findContentCurrentOrPreviousMonth();
-        
+        // archive contenu all published contenu different than current month
+        $contenuArchive = [];
         $contenuDiscussion = [];
         if($contenu){
+            $contenuArchive = $contenuRepository->findContentArchive($contenu);
             $contenuDiscussion = $contenuDiscussionRepository->findLatestPublishedByContenu($contenu);
         }
         $textesList = $texteRepository->findTexteCurrentOrPreviousMonth();

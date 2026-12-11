@@ -108,19 +108,6 @@ document.getElementById('mobile-menu')?.classList.add('hidden');
 }
 }
 
-	function handleNavbarScroll() {
-		const nav = document.querySelector("header nav");
-		if (!nav) return;
-
-		if (window.scrollY > 20) {
-			nav.classList.add("bg-white/80", "backdrop-blur-md");
-			nav.classList.remove("bg-white");
-		} else {
-			nav.classList.add("bg-white");
-			nav.classList.remove("bg-white/80", "backdrop-blur-md");
-		}
-	}
-
 	function initializeSmoothScroll() {
 		const navbarLinks = document.querySelectorAll('header nav a[href*="#"]');
 		navbarLinks.forEach((link) => {
@@ -129,13 +116,6 @@ document.getElementById('mobile-menu')?.classList.add('hidden');
 		});
 	}
 
-	function initializeNavbar() {
-		initializeSmoothScroll();
-		handleNavbarScroll();
-		window.removeEventListener("scroll", handleNavbarScroll);
-		window.addEventListener("scroll", handleNavbarScroll);
-	}
-
-	document.addEventListener("DOMContentLoaded", initializeNavbar);
-	document.addEventListener("turbo:load", initializeNavbar);
+	document.addEventListener("DOMContentLoaded", initializeSmoothScroll);
+	document.addEventListener("turbo:load", initializeSmoothScroll);
 </script>
