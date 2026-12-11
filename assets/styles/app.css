@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
 /* Custom Brand Colors */
 @theme {
@@ -228,7 +227,7 @@
 
 body {
   background-color: white;
-  font-family: "Amiri", sans-serif;
+  font-family: "Amiri", serif;
 }
 
 .hero-image {
@@ -605,8 +604,13 @@ body {
 
 /* homepage */
 
-* {
-  font-family: "Amiri", serif;
+/* Amiri partout, y compris sur les styles en ligne du contenu collé
+   depuis Google Docs / Word (ex. font-family: "Google Sans") */
+*,
+*::before,
+*::after,
+::placeholder {
+  font-family: "Amiri", serif !important;
 }
 
 .hero-bg {

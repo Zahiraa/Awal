@@ -27,9 +27,9 @@
 					<svg class="absolute right-5 top-1/2 -translate-y-1/2 w-5 h-5 text-rose-500 pointer-events-none" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
 					<input id="awal-author-search" type="search" placeholder="ابحث باسم الكاتبة أو البلد..." class="awal-input !bg-white !rounded-full !pr-14 !py-4 shadow-lg shadow-rose-900/5" autocomplete="off" aria-label="بحث"/>
 				</div>
-				<p class="mt-5 text-[#6f5a5f]">
-					<span id="awal-author-count" class="awal-display text-2xl font-bold text-rose-500">{{ authors|length }}</span>
-					كاتبة
+				{% import 'components/_ar_count.html.twig' as ar %}
+				<p id="awal-author-count" class="mt-5 text-[#6f5a5f]" dir="rtl" data-forms="{{ ar.forms('authors') }}">
+					{{ ar.count('authors', authors|length, 'awal-display text-2xl font-bold text-rose-500') }}
 				</p>
 			{% endif %}
 		</div>
@@ -88,6 +88,8 @@ return;
 const cards = document.querySelectorAll('.awal-author');
 const count = document.getElementById('awal-author-count');
 const empty = document.getElementById('awal-author-empty');
+const forms = JSON.parse(count.dataset.forms);
+const arPlural = new Intl.PluralRules('ar');
 
 input.addEventListener('input', () => {
 const q = input.value.trim().toLowerCase();
@@ -100,7 +102,17 @@ visible++;
 card.classList.add('is-visible');
 }
 });
-count.textContent = visible;
+// Accord arabe via les catégories CLDR (zero, one, two, few, many, other)
+const text = forms[arPlural.select(visible)];
+const i = text.indexOf('{n}');
+if (i === -1) {
+count.replaceChildren(text); // zero, one, two : pas de chiffre
+} else {
+const num = document.createElement('span');
+num.className = 'awal-display text-2xl font-bold text-rose-500';
+num.textContent = String(visible); // chiffres occidentaux
+count.replaceChildren(text.slice(0, i), num, text.slice(i + 3));
+}
 empty.classList.toggle('hidden', visible > 0);
 });
 })();

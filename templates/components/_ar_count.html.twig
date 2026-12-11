@@ -1,0 +1,24 @@
+{#
+	Compteurs en arabe accordés avec le nombre (catégories de pluriel CLDR :
+	zero, one, two, few, many, other). Les textes sont dans
+	translations/messages+intl-icu.ar.yaml, sous la clé « counter ».
+#}
+
+{# Texte accordé. numClass : classes CSS pour mettre le chiffre en valeur (optionnel). #}
+{% macro count(key, n, numClass = '') -%}
+	{%- set num = numClass ? '<span class="' ~ numClass ~ '">' ~ n ~ '</span>' : n ~ '' -%}
+	<span dir="rtl">{{ ('counter.' ~ key)|trans({count: n, n: num}, 'messages', 'ar')|raw }}</span>
+{%- endmacro %}
+
+{# Les six formes, avec « {n} » comme repère, pour Intl.PluralRules('ar') côté JS. #}
+{% macro forms(key) -%}
+	{%- set k = 'counter.' ~ key -%}
+	{{- {
+		zero: k|trans({count: 0, n: '{n}'}, 'messages', 'ar'),
+		one: k|trans({count: 1, n: '{n}'}, 'messages', 'ar'),
+		two: k|trans({count: 2, n: '{n}'}, 'messages', 'ar'),
+		few: k|trans({count: 3, n: '{n}'}, 'messages', 'ar'),
+		many: k|trans({count: 11, n: '{n}'}, 'messages', 'ar'),
+		other: k|trans({count: 100, n: '{n}'}, 'messages', 'ar')
+	}|json_encode(constant('JSON_UNESCAPED_UNICODE')) -}}
+{%- endmacro %}

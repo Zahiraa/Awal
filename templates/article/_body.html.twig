@@ -3,8 +3,6 @@
 	'01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': 'أبريل', '05': 'مايو', '06': 'يونيو',
 	'07': 'يوليو', '08': 'أغسطس', '09': 'سبتمبر', '10': 'أكتوبر', '11': 'نوفمبر', '12': 'ديسمبر'
 } %}
-{% set texte = article.content ? article.content|striptags|trim : '' %}
-{% set minutes = texte ? max(1, ((texte|split(' ')|length) / 200)|round(0, 'ceil')) : 0 %}
 {% set articleUrl = url('article_show', {'id': article.id}) %}
 {% set isArabic = article.content and article.content matches '/[\\x{0600}-\\x{06FF}]/u' %}
 
@@ -55,13 +53,6 @@
 				<span class="inline-flex items-center gap-2">
 					<svg class="w-5 h-5 text-rose-500" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
 					{{ article.createdAt|date('j') }} {{ mois[article.createdAt|date('m')] }} {{ article.createdAt|date('Y') }}
-				</span>
-			{% endif %}
-
-			{% if minutes > 0 %}
-				<span class="inline-flex items-center gap-2">
-					<svg class="w-5 h-5 text-rose-500" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-					{{ minutes }} {{ minutes > 2 and minutes < 11 ? 'دقائق' : 'دقيقة' }} قراءة
 				</span>
 			{% endif %}
 		</div>
