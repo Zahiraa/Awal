@@ -20,6 +20,7 @@ class AuthorType extends AbstractType
             ->add('nameFr')
             ->add('country')
             ->add('isContribitor')
+            ->add('isTranslated', null, ['required' => false])
             ->add('image', FileType::class, [
                 'label' => false,
                 'mapped' => false,

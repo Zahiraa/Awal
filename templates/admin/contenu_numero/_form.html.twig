@@ -93,6 +93,7 @@
 <div class="flex flex-col gap-4">
     {{ form_row(form.title) }}
     {{ form_row(form.subTitle) }}
+    {{ form_row(form.author, {'help': 'Si une autrice est choisie, le sous-titre est affiché séparément sur le site.'}) }}
     {{ form_row(form.content) }}
 </div>
 

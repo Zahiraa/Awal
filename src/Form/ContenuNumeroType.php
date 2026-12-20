@@ -2,6 +2,7 @@
 
 namespace App\Form;
 
+use App\Entity\Author;
 use App\Entity\ContenuNumero;
 use App\Entity\File;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
@@ -18,6 +19,17 @@ class ContenuNumeroType extends AbstractType
         $builder
             ->add('title')
             ->add('subTitle')
+            // Optionnel : sans autrice, le front continue d'afficher subTitle comme nom (anciens articles)
+            ->add('author', EntityType::class, [
+                'class' => Author::class,
+                'choice_label' => 'name',
+                'placeholder' => 'Sélectionnez une autrice',
+                'required' => false,
+                'label' => 'Autrice',
+                'attr' => [
+                    'class' => 'form-select block w-full mt-1 rounded-md border-gray-300 shadow-sm h-auto px-2 py-2',
+                ],
+            ])
             ->add('content')
                  ->add('image', FileType::class, [
                 'label' => false,

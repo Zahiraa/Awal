@@ -4,18 +4,13 @@
 {% endblock %}
 
 {% block page_content %}
-	<article class="max-w-5xl mx-auto">
-		{% include 'components/_article_header.html.twig' with {
-			'eyebrow': 'رأي',
-			'title': opinion.title,
-			'subtitle': opinion.subTitle,
-			'image': opinion.image ? asset('uploads/' ~ opinion.image.name) : null
-		} %}
-
-		<div class="max-w-3xl mx-auto mt-14 md:mt-20 bg-white rounded-[2rem] p-6 md:p-14 ring-1 ring-rose-500/10 shadow-sm awal-reveal">
-			<div class="awal-prose text-justify">
-				{{ opinion.content|raw }}
-			</div>
-		</div>
-	</article>
+	{% include 'components/_reading.html.twig' with {
+		'eyebrow': 'رأي',
+		'title': opinion.title,
+		'subtitle': opinion.subTitle,
+		'image': opinion.image,
+		'content': opinion.content,
+		'back': {'url': path('home'), 'label': 'العودة إلى الرئيسية'},
+		'shareUrl': url('app_opinion_show_front', {'id': opinion.id})
+	} %}
 {% endblock %}

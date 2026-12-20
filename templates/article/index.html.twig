@@ -1,15 +1,9 @@
 {% extends 'public.html.twig' %}
 
-{# Deux usages : liste paginée (article_index, variable articles) ou un article (article_author, variable article). #}
+{# Liste paginée des آراء (article_index). La page d'une autrice (/articles/author/{id}) utilise author/showFront. #}
 
-{% block title %}
-	{% if articles is defined %}آراء ومقالات{% else %}{{ article.titre }}{% endif %}
-{% endblock %}
+{% block title %}آراء ومقالات{% endblock %}
 
 {% block page_content %}
-	{% if articles is defined %}
-		{% include 'article/_list.html.twig' with {'articles': articles} %}
-	{% else %}
-		{% include 'article/_body.html.twig' with {'article': article} %}
-	{% endif %}
+	{% include 'article/_list.html.twig' with {'articles': articles} %}
 {% endblock %}

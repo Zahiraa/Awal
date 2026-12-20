@@ -1,0 +1,50 @@
+{# Carte ronde d'une autrice (كتاب العدد، آراء، هيئة التحرير).
+   paramètres :
+    - author : entité Author, ou tableau {name, nameFr, country, image (nom de fichier), role}
+    - url : lien de la carte (optionnel : sans lien, la carte n'est pas cliquable)
+    - index : rang, pour le délai d'apparition
+    - search : vrai pour ajouter data-search (filtre de /author/list)
+    - heading : niveau du titre (défaut h2)
+#}
+{% set isEntity = author.id is defined %}
+{% set name = author.name %}
+{% set latin = author.nameFr|default('') %}
+{% set showLatin = latin and latin|lower|trim != name|lower|trim %}
+{% set country = author.country|default('')|country_ar %}
+{% set translated = isEntity and author.translated %}
+{% set tag = url is defined and url ? 'a' : 'div' %}
+{% set h = heading|default('h2') %}
+<{{ tag }} {% if tag == 'a' %}href="{{ url }}"{% endif %} class="awal-author group awal-card relative p-7 pt-9 text-center awal-reveal" style="--d: {{ (index|default(0)) % 6 }}" {% if search|default(false) %}data-search="{{ (name ~ ' ' ~ latin ~ ' ' ~ author.country|default('') ~ ' ' ~ country)|lower }}"{% endif %}>
+	<div class="relative w-28 h-28 mx-auto rounded-full overflow-hidden ring-1 ring-[#2E0F16]/10 ring-offset-4 ring-offset-white">
+		{% include 'components/_media.html.twig' with {
+			'file': isEntity ? author.image : null,
+			'src': not isEntity and author.image|default(null) and upload_exists(author.image) ? asset('uploads/' ~ author.image) : null,
+			'alt': 'صورة ' ~ name,
+			'title': name,
+			'small': true,
+			'class': 'object-cover ' ~ (tag == 'a' ? 'group-hover:scale-105 transition duration-700' : '')
+		} %}
+	</div>
+
+	<{{ h }} class="awal-display text-2xl font-bold text-[#2E0F16] mt-6 {{ tag == 'a' ? 'group-hover:text-[#BE123C] transition' }}">{{ name }}</{{ h }}>
+	{% if showLatin %}
+		<p class="text-[#67525A] mt-1 awal-latin" dir="ltr" lang="en">{{ latin }}</p>
+	{% endif %}
+	{% if author.role is defined and author.role %}
+		<p class="text-[#67525A] mt-1">{{ author.role }}</p>
+	{% endif %}
+
+	{% if country or translated %}
+		<p class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
+			{% if country %}
+				<span class="inline-flex items-center gap-1.5 text-[#67525A]">
+					<svg class="w-4 h-4 text-[#BE123C]" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.79a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+					{{ country }}
+				</span>
+			{% endif %}
+			{% if translated %}
+				<span class="awal-tag">نص مترجم</span>
+			{% endif %}
+		</p>
+	{% endif %}
+</{{ tag }}>

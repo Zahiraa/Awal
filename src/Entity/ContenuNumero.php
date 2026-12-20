@@ -49,9 +49,29 @@ class ContenuNumero
     #[ORM\JoinColumn(onDelete: "SET NULL")]
     private ?Contenu $contenu = null;
 
+    /**
+     * Autrice de l'article. Optionnel : jusqu'ici le nom était saisi dans subTitle.
+     * Quand elle est renseignée, subTitle redevient un vrai sous-titre.
+     */
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?Author $author = null;
+
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function getAuthor(): ?Author
+    {
+        return $this->author;
+    }
+
+    public function setAuthor(?Author $author): static
+    {
+        $this->author = $author;
+
+        return $this;
     }
 
     public function getTitle(): ?string

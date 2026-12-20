@@ -43,9 +43,25 @@ class Author
     #[ORM\Column(nullable: true)]
     private ?bool $isContribitor = null;
 
+    /** Textes publiés en traduction (mention « نص مترجم » sur le front) */
+    #[ORM\Column(nullable: true)]
+    private ?bool $isTranslated = null;
+
     public function isContribitor(): ?bool
     {
         return $this->isContribitor;
+    }
+
+    public function isTranslated(): ?bool
+    {
+        return $this->isTranslated;
+    }
+
+    public function setIsTranslated(?bool $isTranslated): static
+    {
+        $this->isTranslated = $isTranslated;
+
+        return $this;
     }
 
     public function setIsContribitor(?bool $isContribitor): static

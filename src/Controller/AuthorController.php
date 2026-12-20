@@ -3,42 +3,45 @@
 namespace App\Controller;
 
 use App\Entity\Author;
-use App\Form\AuthorType;
 use App\Repository\AuthorRepository;
-use App\Service\FileUploadService;
-use Doctrine\ORM\EntityManagerInterface;
-use Knp\Component\Pager\PaginatorInterface;
+use App\Service\AuthorWorks;
+use App\Service\CurrentIssueProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/author')]
 final class AuthorController extends AbstractController
 {
-    // Toutes les autrices (آراء)
+    // آراء : toutes les autrices qui ont au moins un article publié
     #[Route('/list', name: 'app_author_list_front', methods: ['GET'])]
     public function listFront(AuthorRepository $authorRepository): Response
     {
         return $this->render('author/listFront.html.twig', [
-            'authors' => $authorRepository->findBy([], ['createdAt' => 'DESC']),
+            'authors' => $authorRepository->findWithPublishedArticles(),
         ]);
     }
 
+    // كتاب العدد : autrices du numéro courant (même règle que la home)
     #[Route('/list-contributors', name: 'app_author_list_contributors', methods: ['GET'])]
-    public function listContributors(AuthorRepository $authorRepository): Response
+    public function listContributors(AuthorRepository $authorRepository, CurrentIssueProvider $currentIssue): Response
     {
+        $issue = $currentIssue->get();
+
         return $this->render('author/listContributors.html.twig', [
-            'authors' => $authorRepository->findAllContributors(),
+            'authors' => $issue
+                ? $authorRepository->findForIssue($issue->monthStart, $issue->monthEnd(), $currentIssue->now())
+                : $authorRepository->findAllContributors(),
+            'issue_date' => $issue?->monthStart,
         ]);
     }
 
-   #[Route('/{id}', name: 'app_author_show_front', methods: ['GET'])]
-    public function show(Author $author): Response
+    #[Route('/{id}', name: 'app_author_show_front', methods: ['GET'])]
+    public function show(Author $author, AuthorWorks $works): Response
     {
         return $this->render('author/showFront.html.twig', [
             'author' => $author,
+            'works' => $works->of($author),
         ]);
     }
-
 }

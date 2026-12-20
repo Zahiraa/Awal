@@ -1,5 +1,5 @@
 <header class="sticky top-0 z-50">
-	<nav class="bg-[#fff8f6]/85 backdrop-blur-md border-b border-rose-500/10">
+	<nav class="bg-[#FBF6F1]/95 backdrop-blur-md border-b border-[#2E0F16]/10">
 		<div class="max-w-7xl mx-auto px-5 sm:px-8">
 			<div class="flex items-center justify-between gap-6 h-20">
 				<!-- Logo (à droite en RTL) -->
@@ -8,31 +8,31 @@
 				</a>
 
 				<!-- Liens (bureau) -->
-				<div class="hidden md:flex flex-1 justify-center items-center gap-1 lg:gap-2 text-[15px] text-[#2b1117]">
-					<a href="{{ path('home') }}" class="px-4 py-2 rounded-full hover:bg-rose-500/10 hover:text-rose-600 transition">الرئيسية</a>
-					<a href="{{ path('about') }}" class="px-4 py-2 rounded-full hover:bg-rose-500/10 hover:text-rose-600 transition">من نحن؟</a>
-					<a href="{{ path('home') }}#current" class="px-4 py-2 rounded-full hover:bg-rose-500/10 hover:text-rose-600 transition">العدد الحالي</a>
-					<a href="{{ path('app_author_list_contributors') }}" class="px-4 py-2 rounded-full hover:bg-rose-500/10 hover:text-rose-600 transition">كتاب العدد</a>
-					<a href="{{ path('archive') }}" class="px-4 py-2 rounded-full hover:bg-rose-500/10 hover:text-rose-600 transition">أرشيف أوال فيمينا</a>
-					<a href="{{ path('contact') }}" class="px-4 py-2 rounded-full hover:bg-rose-500/10 hover:text-rose-600 transition">هيئة التحرير</a>
+				<div class="hidden md:flex flex-1 justify-center items-center gap-1 lg:gap-2 text-[15px] text-[#2E0F16]">
+					<a href="{{ path('home') }}" class="px-4 py-2 rounded-full hover:bg-[#2E0F16]/10 hover:text-[#BE123C] transition">الرئيسية</a>
+					<a href="{{ path('about') }}" class="px-4 py-2 rounded-full hover:bg-[#2E0F16]/10 hover:text-[#BE123C] transition">من نحن؟</a>
+					<a href="{{ path('home') }}#current" class="px-4 py-2 rounded-full hover:bg-[#2E0F16]/10 hover:text-[#BE123C] transition">العدد الحالي</a>
+					<a href="{{ path('app_author_list_contributors') }}" class="px-4 py-2 rounded-full hover:bg-[#2E0F16]/10 hover:text-[#BE123C] transition">كتاب العدد</a>
+					<a href="{{ path('archive') }}" class="px-4 py-2 rounded-full hover:bg-[#2E0F16]/10 hover:text-[#BE123C] transition">أرشيف أوال فيمينا</a>
+					<a href="{{ path('contact') }}" class="px-4 py-2 rounded-full hover:bg-[#2E0F16]/10 hover:text-[#BE123C] transition">هيئة التحرير</a>
 				</div>
 
 				<div class="hidden md:flex items-center gap-3">
 					<!-- Menu admin (bureau) -->
 					{% if app.user and is_granted('ROLE_ADMIN') %}
 						<div class="relative group">
-							<button class="flex items-center gap-2 px-4 py-2 rounded-full text-[#2b1117] hover:text-rose-600 transition focus:outline-none font-semibold">
+							<button class="flex items-center gap-2 px-4 py-2 rounded-full text-[#2E0F16] hover:text-[#BE123C] transition focus:outline-none font-semibold">
 								<span>حسابي</span>
 								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewbox="0 0 24 24" stroke="currentColor">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
 								</svg>
 							</button>
 							<div class="absolute left-0 top-full pt-2 w-52 hidden group-hover:block z-50">
-								<div class="bg-white rounded-2xl shadow-xl py-2 ring-1 ring-rose-500/10">
-									<a href="{{ path('app_admin_user_show', {'id': app.user.id}) }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-rose-50 hover:text-rose-600 text-right transition">
+								<div class="bg-white rounded-2xl shadow-xl py-2 ring-1 ring-[#2E0F16]/10">
+									<a href="{{ path('app_admin_user_show', {'id': app.user.id}) }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-[#F3E9E1] hover:text-[#BE123C] text-right transition">
 										الملف الشخصي
 									</a>
-									<a href="{{ path('app_contenu_index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-rose-50 hover:text-rose-600 text-right transition">
+									<a href="{{ path('app_contenu_index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-[#F3E9E1] hover:text-[#BE123C] text-right transition">
 										لوحة التحكم
 									</a>
 									<div class="border-t border-gray-100 my-1"></div>
@@ -46,7 +46,7 @@
 				</div>
 
 				<!-- Bouton menu mobile -->
-				<button id="mobile-menu-button" class="md:hidden w-11 h-11 flex items-center justify-center rounded-full border border-rose-500/20 text-[#2b1117] hover:text-rose-600 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40" aria-label="القائمة" aria-controls="mobile-menu" aria-expanded="false">
+				<button id="mobile-menu-button" class="md:hidden w-11 h-11 flex items-center justify-center rounded-full border border-[#2E0F16]/15 text-[#2E0F16] hover:text-[#BE123C] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BE123C]/40" aria-label="القائمة" aria-controls="mobile-menu" aria-expanded="false">
 					<svg data-icon="open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/>
 					</svg>
@@ -58,21 +58,21 @@
 
 			<!-- Menu mobile -->
 			<div id="mobile-menu" class="hidden md:hidden pb-6">
-				<div class="flex flex-col gap-1 text-[#2b1117] text-right bg-white rounded-3xl p-4 shadow-xl ring-1 ring-rose-500/10">
-					<a href="{{ path('home') }}" class="px-4 py-3 rounded-2xl hover:bg-rose-50 hover:text-rose-600 transition">الرئيسية</a>
-					<a href="{{ path('about') }}" class="px-4 py-3 rounded-2xl hover:bg-rose-50 hover:text-rose-600 transition">من نحن؟</a>
-					<a href="{{ path('home') }}#current" class="px-4 py-3 rounded-2xl hover:bg-rose-50 hover:text-rose-600 transition">العدد الحالي</a>
-					<a href="{{ path('app_author_list_contributors') }}" class="px-4 py-3 rounded-2xl hover:bg-rose-50 hover:text-rose-600 transition">كتاب العدد</a>
-					<a href="{{ path('archive') }}" class="px-4 py-3 rounded-2xl hover:bg-rose-50 hover:text-rose-600 transition">أرشيف أوال فيمينا</a>
-					<a href="{{ path('contact') }}" class="px-4 py-3 rounded-2xl hover:bg-rose-50 hover:text-rose-600 transition">هيئة التحرير</a>
+				<div class="flex flex-col gap-1 text-[#2E0F16] text-right bg-white rounded-3xl p-4 shadow-xl ring-1 ring-[#2E0F16]/10">
+					<a href="{{ path('home') }}" class="px-4 py-3 rounded-2xl hover:bg-[#F3E9E1] hover:text-[#BE123C] transition">الرئيسية</a>
+					<a href="{{ path('about') }}" class="px-4 py-3 rounded-2xl hover:bg-[#F3E9E1] hover:text-[#BE123C] transition">من نحن؟</a>
+					<a href="{{ path('home') }}#current" class="px-4 py-3 rounded-2xl hover:bg-[#F3E9E1] hover:text-[#BE123C] transition">العدد الحالي</a>
+					<a href="{{ path('app_author_list_contributors') }}" class="px-4 py-3 rounded-2xl hover:bg-[#F3E9E1] hover:text-[#BE123C] transition">كتاب العدد</a>
+					<a href="{{ path('archive') }}" class="px-4 py-3 rounded-2xl hover:bg-[#F3E9E1] hover:text-[#BE123C] transition">أرشيف أوال فيمينا</a>
+					<a href="{{ path('contact') }}" class="px-4 py-3 rounded-2xl hover:bg-[#F3E9E1] hover:text-[#BE123C] transition">هيئة التحرير</a>
 
 					{% if app.user and is_granted('ROLE_ADMIN') %}
 						<div class="border-t border-gray-100 pt-3 mt-2">
-							<p class="font-bold text-[#2b1117] px-4 mb-2">حسابي</p>
-							<a href="{{ path('app_admin_user_show', {'id': app.user.id}) }}" class="block px-4 py-2 rounded-2xl text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition">
+							<p class="font-bold text-[#2E0F16] px-4 mb-2">حسابي</p>
+							<a href="{{ path('app_admin_user_show', {'id': app.user.id}) }}" class="block px-4 py-2 rounded-2xl text-gray-700 hover:bg-[#F3E9E1] hover:text-[#BE123C] transition">
 								الملف الشخصي
 							</a>
-							<a href="{{ path('app_contenu_index') }}" class="block px-4 py-2 rounded-2xl text-gray-700 hover:bg-rose-50 hover:text-rose-600 transition">
+							<a href="{{ path('app_contenu_index') }}" class="block px-4 py-2 rounded-2xl text-gray-700 hover:bg-[#F3E9E1] hover:text-[#BE123C] transition">
 								لوحة التحكم
 							</a>
 							<a href="{{ path('app_logout') }}" class="block px-4 py-2 rounded-2xl text-red-500 hover:bg-red-50 transition">

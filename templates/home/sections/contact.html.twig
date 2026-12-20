@@ -9,10 +9,10 @@
 			<div class="bg-red-50 border border-red-200 text-red-700 px-5 py-4 rounded-2xl mb-8 text-center" role="alert">{{ message }}</div>
 		{% endfor %}
 
-		<div class="grid lg:grid-cols-12 gap-0 rounded-[2.5rem] overflow-hidden ring-1 ring-rose-500/10 shadow-2xl shadow-rose-900/5 awal-reveal">
+		<div class="grid lg:grid-cols-12 gap-0 rounded-[2.5rem] overflow-hidden ring-1 ring-[#2E0F16]/10 shadow-2xl shadow-[#2E0F16]/10 awal-reveal">
 
 			<!-- Panneau d'invitation -->
-			<div class="lg:col-span-5 relative bg-rose-500 text-white p-10 md:p-14 overflow-hidden">
+			<div class="lg:col-span-5 relative bg-[#2E0F16] text-white p-10 md:p-14 overflow-hidden">
 				<div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full border border-white/20"></div>
 				<div class="absolute -bottom-10 -left-10 w-52 h-52 rounded-full border border-white/20"></div>
 
@@ -45,34 +45,34 @@
 				{{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 					<div>
-						<label for="{{ form.nom.vars.id }}" class="block text-[#2b1117] font-semibold mb-2">الاسم</label>
+						<label for="{{ form.nom.vars.id }}" class="block text-[#2E0F16] font-semibold mb-2">الاسم</label>
 						{{ form_widget(form.nom, {'attr': {'class': 'awal-input', 'placeholder': 'الاسم'}}) }}
 						{{ form_errors(form.nom) }}
 					</div>
 					<div>
-						<label for="{{ form.prenom.vars.id }}" class="block text-[#2b1117] font-semibold mb-2">النسب</label>
+						<label for="{{ form.prenom.vars.id }}" class="block text-[#2E0F16] font-semibold mb-2">النسب</label>
 						{{ form_widget(form.prenom, {'attr': {'class': 'awal-input', 'placeholder': 'النسب'}}) }}
 						{{ form_errors(form.prenom) }}
 					</div>
 				</div>
 
 				<div>
-					<label for="{{ form.email.vars.id }}" class="block text-[#2b1117] font-semibold mb-2">البريد الإلكتروني</label>
+					<label for="{{ form.email.vars.id }}" class="block text-[#2E0F16] font-semibold mb-2">البريد الإلكتروني</label>
 					{{ form_widget(form.email, {'attr': {'class': 'awal-input', 'placeholder': 'you@example.com'}}) }}
 					{{ form_errors(form.email) }}
 				</div>
 
 				<div>
-					<label for="{{ form.subject.vars.id }}" class="block text-[#2b1117] font-semibold mb-2">الموضوع</label>
+					<label for="{{ form.subject.vars.id }}" class="block text-[#2E0F16] font-semibold mb-2">الموضوع</label>
 					{{ form_widget(form.subject, {'attr': {'class': 'awal-input', 'placeholder': 'الموضوع'}}) }}
 					{{ form_errors(form.subject) }}
 				</div>
 
 				<div>
-					<label for="{{ form.message.vars.id }}" class="block text-[#2b1117] font-semibold mb-2">الرسالة</label>
+					<label for="{{ form.message.vars.id }}" class="block text-[#2E0F16] font-semibold mb-2">الرسالة</label>
 					{{ form_widget(form.message, {'attr': {'class': 'awal-input resize-none', 'rows': '6', 'placeholder': 'الرسالة'}}) }}
 					{{ form_errors(form.message) }}
-					<div class="flex justify-between items-center mt-2 text-sm text-[#6f5a5f]">
+					<div class="flex justify-between items-center mt-2 text-sm text-[#67525A]">
 						<span>حروف</span>
 						<span id="char-count">0</span>
 					</div>

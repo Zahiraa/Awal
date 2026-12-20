@@ -6,16 +6,12 @@
 {% endblock %}
 
 {% block body %}
-	<main class="awal min-h-screen" dir="rtl" lang="ar">
+	<main class="awal min-h-screen {% block main_class %}{% endblock %}" dir="rtl" lang="ar">
 
 		{% include 'components/navbar.html.twig' %}
 		{% block content %}
-			<div class="relative overflow-hidden">
-				<!-- Halos décoratifs -->
-				<div class="pointer-events-none absolute -top-40 -left-40 w-[32rem] h-[32rem] rounded-full bg-rose-500/10 blur-3xl"></div>
-				<div class="pointer-events-none absolute top-1/2 -right-48 w-[28rem] h-[28rem] rounded-full bg-rose-500/10 blur-3xl"></div>
-
-				<div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-10 md:py-16">
+			<div class="relative">
+				<div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-10 md:py-16">
 					{% block page_content %}{% endblock %}
 				</div>
 			</div>

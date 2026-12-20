@@ -1,0 +1,23 @@
+{# Image avec visuel de remplacement : jamais de rectangle rose vide ni de texte alternatif dans une barre.
+   Remplit son conteneur (le parent fixe la taille et la forme : arche, rond, ratio).
+   paramètres :
+    - file : entité File (image envoyée dans l'admin) ou null
+    - src : URL d'une image du thème (optionnel, à la place de file)
+    - alt : texte alternatif
+    - title : texte dont l'initiale est affichée en remplacement (défaut : alt)
+    - class : classes de l'image (défaut : object-cover)
+    - small : vrai pour les petits formats (avatars)
+    - lazy : chargement différé (défaut : vrai)
+#}
+{% set file = file|default(null) %}
+{% set url = src|default(null) ?: (file and upload_exists(file.name) ? asset('uploads/' ~ file.name) : null) %}
+{% set letter = (title|default(alt|default('')))|initial %}
+<div class="awal-fallback-wrap relative w-full h-full">
+	{% if url %}
+		{# Fichier présent mais illisible (format, fichier abîmé) : bascule sur le visuel de remplacement #}
+		<img src="{{ url }}" alt="{{ alt|default('') }}" {% if lazy|default(true) %}loading="lazy"{% endif %} class="absolute inset-0 w-full h-full {{ class|default('object-cover') }}" onerror="this.remove();this.nextElementSibling.hidden=false"/>
+	{% endif %}
+	<div class="awal-fallback {{ small|default(false) ? 'awal-fallback--sm' }} absolute inset-0" {% if url %}hidden{% endif %} role="img" aria-label="{{ alt|default('') }}">
+		<span class="awal-fallback-letter" aria-hidden="true">{{ letter ?: 'أ' }}</span>
+	</div>
+</div>

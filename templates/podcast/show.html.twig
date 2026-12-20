@@ -5,30 +5,15 @@
 {% endblock %}
 
 {% block page_content %}
-	{% include 'components/_article_header.html.twig' with {
+	{% include 'components/_reading.html.twig' with {
 		'eyebrow': 'بودكاست بأصواتهن',
 		'title': podcast.title,
 		'subtitle': podcast.subTitle,
-		'image': podcast.image ? asset('uploads/' ~ podcast.image.name) : null
+		'image': podcast.image,
+		'media': podcast.media ? {'src': asset('uploads/' ~ podcast.media.name), 'extension': podcast.media.name|split('.')|last|lower} : null,
+		'content': podcast.content,
+		'date': podcast.createdAt,
+		'back': {'url': path('app_podcast_index'), 'label': 'كل الحلقات'},
+		'shareUrl': url('app_podcast_show', {'id': podcast.id})
 	} %}
-
-	{% if podcast.media %}
-		{% include 'components/_media_player.html.twig' with {
-			'src': asset('uploads/' ~ podcast.media.name),
-			'extension': podcast.media.name|split('.')|last|lower
-		} %}
-	{% endif %}
-
-	{% if podcast.content %}
-		<article class="max-w-3xl mx-auto mt-14 md:mt-20 awal-prose awal-reveal">
-			{{ podcast.content|raw }}
-		</article>
-	{% endif %}
-
-	<div class="max-w-3xl mx-auto mt-16 text-center awal-reveal">
-		<a href="{{ path('app_podcast_index') }}" class="awal-btn-ghost">
-			كل الحلقات
-			<svg class="awal-arrow w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-		</a>
-	</div>
 {% endblock %}

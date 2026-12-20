@@ -13,7 +13,7 @@
 				'url': path('app_contenu_discussion_show', {'id': d.id}),
 				'title': d.title,
 				'subtitle': d.subTitle,
-				'image': d.image ? asset('uploads/' ~ d.image.name) : null
+				'image': d.image
 			}]) %}
 		{% endfor %}
 	{% endif %}
@@ -22,13 +22,11 @@
 		'eyebrow': 'حوار العدد',
 		'title': contenu_discussion.title,
 		'subtitle': contenu_discussion.subTitle,
-		'image': contenu_discussion.image ? asset('uploads/' ~ contenu_discussion.image.name) : null,
-		'imagePosition': 'object-center',
+		'image': contenu_discussion.image,
 		'media': contenu_discussion.media ? {'src': asset('uploads/' ~ contenu_discussion.media.name), 'extension': contenu_discussion.media.name|split('.')|last|lower, 'allowDownload': true} : null,
 		'content': contenu_discussion.content,
 		'date': contenu_discussion.createdAt,
-		'issue': issue ? issue.title : null,
-		'issueUrl': issue ? path('app_contenu_numero_archive_list', {'id': issue.id}) : null,
+		'issue': issue ? {'title': 'عدد ' ~ issue.createdAt|month_year_ar, 'url': path('app_contenu_numero_archive_list', {'id': issue.id})} : null,
 		'back': issue ? {'url': path('app_contenu_numero_archive_list', {'id': issue.id}), 'label': 'تصفّح العدد كاملًا'} : {'url': path('home'), 'label': 'العودة إلى الرئيسية'},
 		'shareUrl': url('app_contenu_discussion_show', {'id': contenu_discussion.id}),
 		'related': related,
