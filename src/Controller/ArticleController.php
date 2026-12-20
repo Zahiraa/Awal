@@ -6,6 +6,7 @@ use App\Entity\Article;
 use App\Form\ArticleForm;
 use App\Repository\ArticleRepository;
 use App\Repository\AuthorRepository;
+use App\Service\AuthorWorks;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Knp\Component\Pager\PaginatorInterface;
@@ -47,17 +48,17 @@ final class ArticleController extends AbstractController
 
     // findPublishedArticlesByAuthor
     #[Route('/author/{id}', name: 'article_author', methods: ['GET'])]
-    public function showByAuthor(int $id,ArticleRepository $articleRepository,AuthorRepository $authorRepository): Response
+    // Page d'une autrice : profil et liste de ses textes (même gabarit que /author/{id})
+    public function showByAuthor(int $id, AuthorRepository $authorRepository, AuthorWorks $works): Response
     {
-    
         $author = $authorRepository->find($id);
-       
-        $article = $articleRepository->findPublishedArticlesByAuthor($author);
-        if (!$article) {
+        if (!$author) {
             return $this->redirectToRoute('home');
         }
-        return $this->render('article/index.html.twig', [
-            'article' => $article,
+
+        return $this->render('author/showFront.html.twig', [
+            'author' => $author,
+            'works' => $works->of($author),
         ]);
     }
     

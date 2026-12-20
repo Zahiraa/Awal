@@ -18,17 +18,17 @@
 				{% for discussion in discussionArchive %}
 					<a href="{{ path('app_contenu_discussion_show', {'id': discussion.id}) }}">
 						<div class="bg-white rounded-2xl border border-[#FFE4E6] shadow-custom-lg p-8 hover:shadow-xl transition relative">
-							<div class="absolute top-4 left-4 bg-rose-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">
+							<div class="absolute top-4 left-4 bg-[#2E0F16] text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">
 								{{ discussion.createdAt | date('m') }}
 							</div>
 							<div class="text-center">
-								<h3 class="text-rose-600 text-2xl font-bold mb-4 px-4 py-2">{{ discussion.title }}</h3>
+								<h3 class="text-[#BE123C] text-2xl font-bold mb-4 px-4 py-2">{{ discussion.title }}</h3>
 								<div class="flex justify-center items-center gap-4 text-gray-400 mb-6">
 									<span>●</span>
 									<span>{{ discussion.createdAt | date('Y') }}</span>
 									<span>●</span>
 								</div>
-								<hr class="border-rose-200 mb-6"/>
+								<hr class="border-[#2E0F16]/15 mb-6"/>
 							</div>
 						</div>
 					</a>

@@ -1,17 +1,32 @@
 {# Refonte publique : styles partagés par toutes les pages publiques.
    Chargé depuis public.html.twig uniquement (l'admin n'est pas concerné).
-   Couleur principale : rose-500 (#f43f5e). #}
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"/>
+   Palette « couverture de magazine » : encre bordeaux pour les titres et boutons,
+   papier crème en fond, rose réservé aux accents (#F43F5E décor, #BE123C petit texte, AA). #}
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
 <style>
 	:root {
-		--awal-rose: #f43f5e;
-		--awal-rose-600: #e11d48;
-		--awal-rose-100: #ffe4e6;
-		--awal-rose-50: #fff1f2;
-		--awal-cream: #fff8f6;
-		--awal-sand: #f8ece8;
-		--awal-ink: #2b1117;
-		--awal-muted: #6f5a5f;
+		--awal-ink: #2E0F16;
+		--awal-paper: #FBF6F1;
+		--awal-sand: #F3E9E1;     /* fond des cadres d'image et visuels de remplacement */
+		--awal-muted: #67525A;
+		--awal-accent: #F43F5E;   /* décor : soulignements, puces, grands éléments */
+		--awal-accent-text: #BE123C; /* petit texte en accent : contraste AA sur crème */
+		--awal-line: rgba(46, 15, 22, .14);
+		/* anciens noms, gardés pour les gabarits existants */
+		--awal-rose: var(--awal-accent);
+		--awal-rose-600: var(--awal-accent-text);
+		--awal-cream: var(--awal-paper);
+	}
+
+	/* Fond de page = papier, sur html et body : plus d'espace blanc au-dessus de la barre
+	   de menu collante pendant le rebond du défilement (mobile, trackpad) */
+	html:has(.awal),
+	html:has(.awal) body {
+		background: var(--awal-paper);
+	}
+	html:has(.awal) {
+		scroll-behavior: smooth;
+		scroll-padding-top: 6rem; /* ancres (#current…) : pas cachées sous le menu */
 	}
 
 	.awal,
@@ -19,8 +34,32 @@
 		font-family: "Amiri", serif;
 	}
 	.awal {
-		background: var(--awal-cream);
+		background: var(--awal-paper);
 		color: var(--awal-ink);
+	}
+	.awal p {
+		line-height: 1.8;
+	}
+	.awal .awal-lead {
+		font-size: 1.25rem;
+		line-height: 1.8;
+	}
+
+	/* Focus clavier visible sur tout ce qui est cliquable */
+	.awal a:focus-visible,
+	.awal button:focus-visible,
+	.awal input:focus-visible,
+	.awal [tabindex]:focus-visible {
+		outline: 2px solid var(--awal-accent-text);
+		outline-offset: 3px;
+		border-radius: 6px;
+	}
+
+	/* Texte en langue latine (anglais, français, espagnol) : police latine assortie.
+	   Sélecteur plus précis que la règle Amiri globale de app.css. */
+	.awal .awal-latin,
+	.awal .awal-latin * {
+		font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
 	}
 	.awal .awal-display,
 	.awal .awal-display * {
@@ -36,9 +75,9 @@
 		gap: .6rem;
 		padding: .4rem 1rem;
 		border-radius: 999px;
-		border: 1px solid rgba(244, 63, 94, .25);
-		background: rgba(255, 255, 255, .7);
-		color: var(--awal-rose-600);
+		border: 1px solid rgba(190, 18, 60, .25);
+		background: rgba(255, 255, 255, .75);
+		color: var(--awal-accent-text);
 		font-size: .875rem;
 		font-weight: 600;
 	}
@@ -47,7 +86,7 @@
 		width: .45rem;
 		height: .45rem;
 		border-radius: 999px;
-		background: var(--awal-rose);
+		background: var(--awal-accent);
 	}
 	.awal-eyebrow--light {
 		background: rgba(255, 255, 255, .12);
@@ -71,28 +110,29 @@
 		font-weight: 600;
 		transition: transform .3s ease, background-color .3s ease, color .3s ease, box-shadow .3s ease;
 	}
+	/* Principal : encre ; secondaire : contour ; clair : sur fond encre */
 	.awal-btn {
-		background: var(--awal-rose);
-		color: #fff;
-		box-shadow: 0 12px 30px -12px rgba(244, 63, 94, .7);
+		background: var(--awal-ink);
+		color: var(--awal-paper);
+		box-shadow: 0 12px 30px -16px rgba(46, 15, 22, .6);
 	}
 	.awal-btn:hover {
-		background: var(--awal-rose-600);
+		background: var(--awal-accent-text);
 		transform: translateY(-2px);
 	}
 	.awal-btn-ghost {
-		border: 1px solid rgba(43, 17, 23, .18);
+		border: 1px solid rgba(46, 15, 22, .25);
 		color: var(--awal-ink);
-		background: rgba(255, 255, 255, .6);
+		background: transparent;
 	}
 	.awal-btn-ghost:hover {
-		border-color: var(--awal-rose);
-		color: var(--awal-rose-600);
+		border-color: var(--awal-accent-text);
+		color: var(--awal-accent-text);
 		transform: translateY(-2px);
 	}
 	.awal-btn-light {
-		background: #fff;
-		color: var(--awal-rose-600);
+		background: var(--awal-paper);
+		color: var(--awal-ink);
 	}
 	.awal-btn-light:hover {
 		transform: translateY(-2px);
@@ -124,14 +164,14 @@
 	/* Cartes */
 	.awal-card {
 		background: #fff;
-		border: 1px solid rgba(244, 63, 94, .12);
-		border-radius: 1.75rem;
+		border: 1px solid var(--awal-line);
+		border-radius: 1.5rem;
 		transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
 	}
-	.awal-card:hover {
+	a.awal-card:hover {
 		transform: translateY(-4px);
-		border-color: rgba(244, 63, 94, .35);
-		box-shadow: 0 24px 50px -30px rgba(43, 17, 23, .35);
+		border-color: rgba(190, 18, 60, .35);
+		box-shadow: 0 24px 50px -30px rgba(46, 15, 22, .35);
 	}
 	.awal-img-zoom img {
 		transition: transform .9s cubic-bezier(.2, .7, .2, 1);
@@ -198,25 +238,43 @@
 		}
 	}
 
-	/* Apparition au défilement (uniquement si JS actif) */
-	.awal-js .awal-reveal {
-		opacity: 0;
-		transform: translateY(28px);
+	/* Apparition au défilement : le contenu est visible par défaut (sans JS, capture,
+	   crawler). Le script ne masque (--pending) que les blocs encore sous l'écran,
+	   et les révèle dès qu'ils y entrent : jamais de section bloquée à opacity 0. */
+	.awal-reveal {
 		transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
 	}
-	.awal-js .awal-reveal.is-visible {
+	.awal-reveal.awal-reveal--pending {
+		opacity: 0;
+		transform: translateY(28px);
+	}
+	/* is-visible ajouté par d'autres scripts (onglets, recherche) l'emporte */
+	.awal-reveal.awal-reveal--pending.is-visible {
 		opacity: 1;
 		transform: none;
 	}
 
 	/* Contenu éditorial (remplace prose, plugin non chargé) */
 	.awal-prose {
-		font-size: 1.15rem;
-		line-height: 2;
-		color: #3d2a2f;
+		font-size: 1.2rem;
+		line-height: 1.9;
+		color: #3A2328;
 	}
 	.awal-prose > * + * {
-		margin-top: 1.25em;
+		margin-top: 1em;
+	}
+	/* Une suite de paragraphes vides réduite à un seul espacement (ContentCleaner) */
+	.awal-prose .awal-break {
+		height: .6em;
+	}
+	/* Texte latin : aligné à gauche, police latine, un peu plus grand (œil plus petit qu'Amiri) */
+	.awal-prose.awal-latin {
+		font-size: 1.25rem;
+		line-height: 1.75;
+		text-align: left;
+	}
+	.awal-prose p:empty:not(.awal-break) {
+		display: none;
 	}
 	.awal-prose h1,
 	.awal-prose h2,
@@ -284,7 +342,7 @@
 	}
 
 	/* Apparition décalée : style="--d: 3" => délai de 3 x 90ms */
-	.awal-js .awal-reveal[style*="--d"] {
+	.awal-reveal[style*="--d"] {
 		transition-delay: calc(var(--d, 0) * 90ms);
 	}
 
@@ -308,20 +366,81 @@
 		50% { transform: scaleY(1); }
 	}
 
-	/* En-tête des pages intérieures */
-	.awal-page-hero {
+	/* En-tête des pages intérieures (components/_page_header) : sobre, sur le papier,
+	   fermé par un filet fin. Pas de carte ni d'ombre. */
+	.awal-page-head {
+		padding: 1rem 0 2.5rem;
+		border-bottom: 1px solid var(--awal-line);
+	}
+	.awal-page-head-title {
+		font-size: clamp(2.5rem, 6vw, 4.75rem);
+	}
+
+	/* Visuel de remplacement (image absente ou cassée) : initiale sur fond crème,
+	   motif calligraphique discret (components/_media) */
+	.awal-fallback {
 		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		background-color: var(--awal-sand);
+		background-image:
+			radial-gradient(circle at 50% 50%, transparent 0 38%, rgba(46, 15, 22, .06) 38% 38.6%, transparent 38.6%),
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%232E0F16' stroke-opacity='.07' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M10 70c14-22 30-22 40 0s26 22 40 0 22-18 30-6'/%3E%3Cpath d='M-10 30c14-22 30-22 40 0s26 22 40 0 22-18 30-6'/%3E%3Cpath d='M30 110c10-14 22-14 30 0'/%3E%3Ccircle cx='96' cy='24' r='2.2'/%3E%3Ccircle cx='24' cy='96' r='2.2'/%3E%3C/svg%3E");
+		color: var(--awal-ink);
 		overflow: hidden;
-		border-radius: 2.5rem;
-		padding: 4rem 1.5rem;
-		text-align: center;
-		background: radial-gradient(700px 300px at 85% 0%, rgba(244, 63, 94, .16), transparent 65%),
-			radial-gradient(600px 300px at 10% 100%, rgba(244, 63, 94, .12), transparent 65%),
-			#fff;
-		box-shadow: 0 30px 60px -45px rgba(43, 17, 23, .4);
+	}
+	.awal-fallback-letter {
+		font-family: "Amiri", serif;
+		font-weight: 700;
+		line-height: 1;
+		font-size: clamp(3rem, 30cqw, 9rem);
+		color: rgba(46, 15, 22, .82);
+	}
+	.awal-fallback-wrap {
+		container-type: inline-size;
+	}
+	.awal-fallback--sm .awal-fallback-letter {
+		font-size: 2.25rem;
+	}
+
+	/* Tampon rond (home, من نحن) */
+	.awal-stamp {
+		width: 90px;
+		height: 90px;
+	}
+	.awal-stamp-ring {
+		animation: awal-spin 60s linear infinite;
 	}
 	@media (min-width: 768px) {
-		.awal-page-hero { padding: 5.5rem 3rem; }
+		.awal-stamp {
+			width: 136px;
+			height: 136px;
+		}
+	}
+
+	/* Onglets (page d'un numéro) */
+	.awal-tab[aria-selected="true"] {
+		background: var(--awal-ink);
+		color: var(--awal-paper);
+	}
+	.awal-tab[aria-selected="true"] .awal-tab-count {
+		background: rgba(251, 246, 241, .18);
+		color: var(--awal-paper);
+	}
+
+	/* Mention « نص مترجم » */
+	.awal-tag {
+		display: inline-flex;
+		align-items: center;
+		gap: .35rem;
+		padding: .15rem .65rem;
+		border-radius: 999px;
+		border: 1px solid var(--awal-line);
+		color: var(--awal-muted);
+		font-size: .8rem;
 	}
 
 	/* Anneau qui pulse doucement (avatars) */
@@ -343,10 +462,15 @@
 		.awal-spin,
 		.awal-marquee-track,
 		.awal-wave,
-		.awal-pulse-ring {
+		.awal-pulse-ring,
+		.awal-stamp-ring {
 			animation: none;
 		}
-		.awal-js .awal-reveal {
+		html:has(.awal) {
+			scroll-behavior: auto;
+		}
+		.awal-reveal,
+		.awal-reveal.awal-reveal--pending {
 			opacity: 1;
 			transform: none;
 			transition: none;
@@ -357,28 +481,44 @@
 	(function () {
 document.documentElement.classList.add('awal-js');
 
+function showAll() {
+document.querySelectorAll('.awal-reveal--pending').forEach(el => {
+el.classList.remove('awal-reveal--pending');
+el.classList.add('is-visible');
+});
+}
+
 function awalReveal() {
-const items = document.querySelectorAll('.awal-reveal:not(.is-visible)');
-if (!('IntersectionObserver' in window)) {
-items.forEach(el => el.classList.add('is-visible'));
+// Pas d'animation : rien n'est jamais masqué
+if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 return;
 }
 const observer = new IntersectionObserver((entries) => {
 entries.forEach(entry => {
 if (entry.isIntersecting) {
+entry.target.classList.remove('awal-reveal--pending');
 entry.target.classList.add('is-visible');
 observer.unobserve(entry.target);
 }
 });
 }, {
-// Seuil à 0 + marge basse : le bloc apparaît dès que son haut dépasse 10 % du bas de l'écran.
-// Un seuil en pourcentage (ex. 0.12) n'est jamais atteint par les blocs plus hauts
-// que l'écran (textes longs sur mobile), qui restaient alors invisibles.
+// Seuil à 0 : un bloc plus haut que l'écran (texte long sur mobile) est aussi révélé
 threshold: 0,
 rootMargin: '0px 0px -10% 0px'
 });
-items.forEach(el => observer.observe(el));
+const limit = window.innerHeight * 0.9;
+document.querySelectorAll('.awal-reveal:not(.is-visible):not(.awal-reveal--pending)').forEach(el => {
+// Déjà à l'écran (ou au-dessus) au chargement : laissé visible, sans animation
+if (el.getBoundingClientRect().top < limit) {
+el.classList.add('is-visible');
+return;
 }
+el.classList.add('awal-reveal--pending');
+observer.observe(el);
+});
+}
+
+window.addEventListener('beforeprint', showAll);
 
 document.addEventListener('DOMContentLoaded', awalReveal);
 document.addEventListener('turbo:load', awalReveal);

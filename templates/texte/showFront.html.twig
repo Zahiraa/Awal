@@ -5,11 +5,14 @@
 {% endblock %}
 
 {% block page_content %}
+	{# Le nom de l'autrice est saisi dans le sous-titre : fiche liée si le nom correspond #}
+	{% set author = author_named(texte.subTitle) %}
 	{% include 'components/_reading.html.twig' with {
 		'eyebrow': texte.type == 'audio' ? 'تسجيل صوتي' : 'نصوص أوال فيمينا',
 		'title': texte.title,
-		'subtitle': texte.subTitle,
-		'image': texte.image ? asset('uploads/' ~ texte.image.name) : null,
+		'subtitle': author ? null : texte.subTitle,
+		'author': author,
+		'image': texte.image,
 		'media': texte.media ? {'src': asset('uploads/' ~ texte.media.name), 'extension': texte.media.extension|lower} : null,
 		'content': texte.content,
 		'date': texte.createdAt,

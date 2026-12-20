@@ -9,7 +9,7 @@
 
 {% if extension in videoExtensions %}
 	<div class="max-w-4xl mx-auto mt-12 awal-reveal">
-		<div class="rounded-[2rem] overflow-hidden bg-[#2b1117] shadow-2xl shadow-rose-900/20">
+		<div class="rounded-[2rem] overflow-hidden bg-[#2E0F16] shadow-2xl shadow-[#2E0F16]/10">
 			<video controls preload="metadata" class="w-full max-h-[70vh] bg-black">
 				<source src="{{ src }}" type="video/{{ extension == 'mov' ? 'quicktime' : extension }}">
 				متصفحك لا يدعم تشغيل الفيديو.
@@ -18,7 +18,7 @@
 	</div>
 {% elseif extension in audioExtensions %}
 	<div class="max-w-3xl mx-auto mt-12 awal-reveal">
-		<div class="relative overflow-hidden rounded-[2rem] bg-rose-500 text-white p-6 md:p-8 shadow-xl shadow-rose-500/25">
+		<div class="relative overflow-hidden rounded-[2rem] bg-[#2E0F16] text-white p-6 md:p-8 shadow-xl shadow-[#2E0F16]/10">
 			<div class="absolute -left-10 -bottom-16 w-48 h-48 rounded-full border border-white/20"></div>
 			<div class="relative flex items-center gap-4 mb-5">
 				<span class="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center">

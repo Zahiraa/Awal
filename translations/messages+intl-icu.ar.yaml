@@ -29,3 +29,12 @@ counter:
             many {{n} كاتبةً}
             other {{n} كاتبة}
         }
+    texts: >-
+        {count, plural,
+            zero {لا توجد نصوص}
+            one {نص واحد}
+            two {نصّان}
+            few {{n} نصوص}
+            many {{n} نصًّا}
+            other {{n} نص}
+        }

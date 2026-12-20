@@ -85,6 +85,42 @@ class TexteRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
+    /** Date du dernier texte publié (date <= $now), null s'il n'y en a aucun. */
+    public function findLatestPublishedAt(\DateTimeInterface $now): ?\DateTimeImmutable
+    {
+        $latest = $this->createQueryBuilder('t')
+            ->select('MAX(t.createdAt)')
+            ->andWhere('t.statut = :status')
+            ->andWhere('t.createdAt <= :now')
+            ->setParameter('status', Texte::STATUT_PUBLISHED)
+            ->setParameter('now', $now)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $latest ? new \DateTimeImmutable($latest) : null;
+    }
+
+    /**
+     * Textes publiés entre $from (inclus) et $to (exclu), sans dépasser $now.
+     *
+     * @return Texte[]
+     */
+    public function findPublishedBetween(\DateTimeInterface $from, \DateTimeInterface $to, \DateTimeInterface $now): array
+    {
+        return $this->createQueryBuilder('t')
+            ->andWhere('t.statut = :status')
+            ->andWhere('t.createdAt >= :from')
+            ->andWhere('t.createdAt < :to')
+            ->andWhere('t.createdAt <= :now')
+            ->setParameter('status', Texte::STATUT_PUBLISHED)
+            ->setParameter('from', $from)
+            ->setParameter('to', $to)
+            ->setParameter('now', $now)
+            ->orderBy('t.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
     public function findAllArchive(): array
     {
         $now = new \DateTime();

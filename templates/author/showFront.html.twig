@@ -1,30 +1,81 @@
 {% extends 'public.html.twig' %}
 
+{# Page d'une autrice (/author/{id} et /articles/author/{id}) : en-tête commun, photo ronde,
+   pays en arabe, liste de ses textes avec date et numéro de rattachement. #}
+
 {% block title %}
 	{{ author.name }}
 {% endblock %}
 
 {% block page_content %}
-	<div class="max-w-4xl mx-auto text-center">
-		<div class="mx-auto w-48 md:w-56 aspect-[4/5] awal-arch bg-gradient-to-b from-rose-100 to-rose-200 shadow-xl shadow-rose-900/10 awal-reveal">
-			{% if author.image %}
-				<img src="{{ asset('uploads/' ~ author.image.name) }}" alt="{{ author.name }}" class="w-full h-full object-cover"/>
-			{% else %}
-				<img src="{{ asset('build/images/home/author.svg') }}" alt="{{ author.name }}" class="w-full h-full object-contain p-10 opacity-80"/>
-			{% endif %}
+	{% set works = works|default([]) %}
+	{% set country = author.country|country_ar %}
+	{% set showLatin = author.nameFr and author.nameFr|lower|trim != author.name|lower|trim %}
+
+	<header class="awal-page-head text-right">
+		<a href="{{ path('app_author_list_front') }}" class="awal-link inline-flex items-center gap-2 text-sm text-[#67525A] hover:text-[#BE123C] transition mb-8">
+			<svg class="w-4 h-4" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+			كل الكاتبات
+		</a>
+
+		<div class="flex flex-col sm:flex-row sm:items-center gap-6 md:gap-8">
+			<div class="shrink-0 w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden ring-1 ring-[#2E0F16]/10 ring-offset-4 ring-offset-[#FBF6F1]">
+				{% include 'components/_media.html.twig' with {'file': author.image, 'alt': 'صورة ' ~ author.name, 'title': author.name, 'lazy': false} only %}
+			</div>
+			<div>
+				<span class="awal-eyebrow">كاتبة</span>
+				<h1 class="awal-display awal-page-head-title font-bold text-[#2E0F16] mt-4 leading-tight">{{ author.name }}</h1>
+				{% if showLatin or country or author.translated %}
+					<p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg text-[#67525A]">
+						{% if showLatin %}<span class="awal-latin" dir="ltr" lang="en">{{ author.nameFr }}</span>{% endif %}
+						{% if showLatin and country %}<span class="text-[#F43F5E]" aria-hidden="true">·</span>{% endif %}
+						{% if country %}<span>{{ country }}</span>{% endif %}
+						{% if author.translated %}<span class="awal-tag">نص مترجم</span>{% endif %}
+					</p>
+				{% endif %}
+			</div>
 		</div>
 
-		{% include 'components/_article_header.html.twig' with {
-			'eyebrow': author.country,
-			'title': author.name,
-			'subtitle': author.nameFr
-		} %}
+		{% if author.biography %}
+			<div class="awal-prose mt-8 max-w-[680px] text-right">{{ author.biography|clean_content }}</div>
+		{% endif %}
+	</header>
 
-		<div class="mt-10 awal-reveal">
-			<a href="{{ path('article_author', {'id': author.id}) }}" class="awal-btn">
-				اقرأ آخر المقالات
-				<svg class="awal-arrow w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-			</a>
-		</div>
-	</div>
+	<section class="mt-12 md:mt-16 max-w-4xl" aria-labelledby="awal-works">
+		<h2 id="awal-works" class="awal-display text-3xl md:text-4xl font-bold text-[#2E0F16] awal-reveal">نصوصها في أوال فيمينا</h2>
+
+		{% if works is empty %}
+			{% include 'components/_empty_state.html.twig' with {
+				'icon': 'book',
+				'title': 'لا توجد نصوص منشورة بعد',
+				'text': 'ستظهر هنا نصوص الكاتبة فور نشرها.',
+				'action': {'url': path('archive'), 'label': 'تصفّح الأرشيف'}
+			} only %}
+		{% else %}
+			<ol class="mt-8 divide-y divide-[#2E0F16]/10 border-y border-[#2E0F16]/10">
+				{% for w in works %}
+					<li class="awal-reveal" style="--d: {{ loop.index0 % 6 }}">
+						<a href="{{ w.url }}" class="group flex items-start gap-5 py-6">
+							<span class="awal-display text-2xl font-bold text-[#BE123C] tabular-nums pt-1" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+							<span class="flex-1 min-w-0 text-right">
+								<span class="block awal-display text-2xl font-bold text-[#2E0F16] leading-snug group-hover:text-[#BE123C] transition {{ w.title matches '/\\p{Arabic}/u' ? '' : 'awal-latin' }}" dir="auto">{{ w.title }}</span>
+								<span class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[#67525A]">
+									<span>{{ w.type }}</span>
+									{% if w.date %}
+										<span class="text-[#F43F5E]" aria-hidden="true">·</span>
+										<time datetime="{{ w.date|date('Y-m-d') }}">{{ w.date|date_ar }}</time>
+									{% endif %}
+									{% if w.issue %}
+										<span class="text-[#F43F5E]" aria-hidden="true">·</span>
+										<span>عدد {{ w.issue.date|month_year_ar }} — {{ w.issue.title }}</span>
+									{% endif %}
+								</span>
+							</span>
+							<svg class="awal-arrow w-5 h-5 mt-2 text-[#2E0F16] opacity-40 group-hover:opacity-100 transition" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+						</a>
+					</li>
+				{% endfor %}
+			</ol>
+		{% endif %}
+	</section>
 {% endblock %}

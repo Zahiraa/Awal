@@ -1,0 +1,38 @@
+{# En-tête commun des pages intérieures : fil de retour, badge, H1, sous-titre, filet fin.
+   Plus sobre que la home : pas de carte, pas d'ombre, pas de cercles décoratifs.
+   paramètres :
+    - back : {url, label} (optionnel)
+    - eyebrow : badge au-dessus du titre (optionnel)
+    - title : H1
+    - subtitle : texte sous le titre (optionnel)
+    - meta : liste de petits textes affichés sous le sous-titre, séparés par « · » (optionnel)
+    - lang : langue du titre si elle n'est pas l'arabe (optionnel, ex. 'en')
+#}
+{% set lang = lang|default('ar') %}
+<header class="awal-page-head text-right">
+	{% if back is defined and back %}
+		<a href="{{ back.url }}" class="awal-link inline-flex items-center gap-2 text-sm text-[#67525A] hover:text-[#BE123C] transition mb-8">
+			<svg class="w-4 h-4" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+			{{ back.label }}
+		</a>
+	{% endif %}
+
+	{% if eyebrow is defined and eyebrow %}
+		<div><span class="awal-eyebrow">{{ eyebrow }}</span></div>
+	{% endif %}
+
+	<h1 class="awal-display awal-page-head-title font-bold text-[#2E0F16] mt-6 leading-tight {{ lang != 'ar' ? 'awal-latin' }}" {% if lang != 'ar' %}dir="ltr" lang="{{ lang }}" style="text-align: right"{% endif %}>{{ title }}</h1>
+
+	{% if subtitle is defined and subtitle %}
+		<p class="awal-lead mt-5 text-[#67525A] max-w-3xl" dir="auto">{{ subtitle }}</p>
+	{% endif %}
+
+	{% if meta is defined and meta|filter(m => m)|length %}
+		<p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[#67525A]">
+			{% for m in meta|filter(m => m) %}
+				{% if not loop.first %}<span aria-hidden="true" class="text-[#F43F5E]">·</span>{% endif %}
+				<span>{{ m }}</span>
+			{% endfor %}
+		</p>
+	{% endif %}
+</header>

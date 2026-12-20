@@ -17,5 +17,17 @@
 {% block title %}{{ article.titre }}{% endblock %}
 
 {% block page_content %}
-    {% include 'article/_body.html.twig' with {'article': article} %}
+    {# Même gabarit de lecture que les textes et le dossier #}
+    {% include 'components/_reading.html.twig' with {
+        'eyebrow': 'رأي',
+        'title': article.titre,
+        'author': article.author,
+        'image': article.image,
+        'imagePosition': 'object-top',
+        'media': article.media ? {'src': asset('uploads/' ~ article.media.name), 'extension': article.media.extension|lower} : null,
+        'content': article.content,
+        'date': article.createdAt,
+        'back': {'url': path('article_index'), 'label': 'كل الآراء'},
+        'shareUrl': url('article_show', {'id': article.id})
+    } %}
 {% endblock %}

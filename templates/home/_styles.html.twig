@@ -1,0 +1,35 @@
+{# Styles propres à la home (main.awal--home) : direction « couverture de magazine littéraire ».
+   La palette, les boutons, les étiquettes et le tampon sont communs (components/_theme). #}
+<style>
+	/* ---------- Hero « couverture » ---------- */
+	.awal-cover {
+		position: relative;
+		background: var(--awal-paper);
+	}
+	.awal-cover-title {
+		font-size: clamp(3.25rem, 8vw, 7.5rem);
+	}
+
+	/* Pastille décorative du coin de l'arche : non cliquable, sans animation */
+	.awal-cover-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: .6rem;
+		max-width: 220px;
+		height: 56px;
+		padding: 0 1.1rem;
+		border-radius: 999px;
+		background: var(--awal-paper);
+		border: 1px solid rgba(46, 15, 22, .18);
+		box-shadow: 0 6px 18px -12px rgba(46, 15, 22, .35);
+		color: var(--awal-ink);
+		cursor: default;
+		user-select: none;
+	}
+
+	/* Bande défilante : encre + texte crème */
+	.awal--home .awal-marquee {
+		background: var(--awal-ink);
+		color: var(--awal-paper);
+	}
+</style>

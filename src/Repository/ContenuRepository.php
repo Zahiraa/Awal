@@ -101,4 +101,54 @@ class ContenuRepository extends ServiceEntityRepository
 
         return $qb->getQuery()->getResult();
     }
+
+    /** Date du dernier numéro publié (date <= $now), null s'il n'y en a aucun. */
+    public function findLatestPublishedAt(\DateTimeInterface $now): ?\DateTimeImmutable
+    {
+        $latest = $this->createQueryBuilder('c')
+            ->select('MAX(c.createdAt)')
+            ->andWhere('c.statut = :status')
+            ->andWhere('c.createdAt <= :now')
+            ->setParameter('status', Contenu::STATUT_PUBLISHED)
+            ->setParameter('now', $now)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $latest ? new \DateTimeImmutable($latest) : null;
+    }
+
+    /** Dernier numéro publié entre $from (inclus) et $to (exclu), sans dépasser $now. */
+    public function findLatestPublishedBetween(\DateTimeInterface $from, \DateTimeInterface $to, \DateTimeInterface $now): ?Contenu
+    {
+        return $this->createQueryBuilder('c')
+            ->andWhere('c.statut = :status')
+            ->andWhere('c.createdAt >= :from')
+            ->andWhere('c.createdAt < :to')
+            ->andWhere('c.createdAt <= :now')
+            ->setParameter('status', Contenu::STATUT_PUBLISHED)
+            ->setParameter('from', $from)
+            ->setParameter('to', $to)
+            ->setParameter('now', $now)
+            ->orderBy('c.createdAt', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+    /**
+     * Numéros publiés avant $before (exclu) : les archives affichées sur la home.
+     *
+     * @return Contenu[]
+     */
+    public function findPublishedBefore(\DateTimeInterface $before): array
+    {
+        return $this->createQueryBuilder('c')
+            ->andWhere('c.statut = :status')
+            ->andWhere('c.createdAt < :before')
+            ->setParameter('status', Contenu::STATUT_PUBLISHED)
+            ->setParameter('before', $before)
+            ->orderBy('c.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 }
